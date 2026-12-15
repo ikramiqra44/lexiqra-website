@@ -78,8 +78,72 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- SOCIAL MEDIA ICON STYLE -->
   <style>
+
+    /* FOUNDER BANNER */
+
+    .founder-section .founder-profile {
+      display: block;
+    }
+
+    .founder-section .founder-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 40px);
+      padding: clamp(20px, 3vw, 32px);
+      background: #181d29;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 26px;
+      margin-bottom: 28px;
+    }
+
+    /* ORIGINAL FOUNDER PHOTO */
+
+    .founder-banner .founder-photo-crop {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 312 / 422;
+      border-radius: 28px;
+    }
+
+    .founder-banner .founder-photo-crop img {
+      position: absolute;
+      width: 288.46% !important;
+      max-width: none !important;
+      height: auto !important;
+      left: -8.65%;
+      top: -7.82%;
+      border-radius: 0;
+      display: block;
+    }
+
+    /* FOUNDER NAME AND TITLE */
+
+    .founder-banner .founder-banner-name {
+      color: #ffffff;
+      font-size: clamp(25px, 3.5vw, 42px);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .founder-banner .founder-banner-role {
+      color: #ffffff;
+      font-size: clamp(18px, 2.3vw, 28px);
+      margin: 0 0 24px;
+    }
+
+    .founder-banner .founder-banner-tagline {
+      color: #ffffff;
+      font-size: clamp(25px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    /* LINKEDIN */
+
     .founder-social {
       display: flex;
       align-items: center;
@@ -124,6 +188,22 @@
       outline: 2px solid #c9a85c;
       outline-offset: 5px;
     }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 600px) {
+
+      .founder-section .founder-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .founder-banner .founder-photo-crop {
+        width: min(100%, 280px);
+        margin: auto;
+      }
+
+    }
+
   </style>
 
 </head>
@@ -131,6 +211,7 @@
 <body>
 
 <!-- HEADER -->
+
 <header class="site-header">
   <div class="container nav">
 
@@ -160,8 +241,10 @@
 <main>
 
   <!-- ABOUT INTRODUCTION -->
+
   <section class="subhero">
     <div class="container">
+
       <p class="eyebrow">ABOUT LEXIQRA</p>
 
       <h1>Technology with purpose.</h1>
@@ -171,10 +254,12 @@
         "Building practical and accessible digital
         solutions for a smarter future."
       </p>
+
     </div>
   </section>
 
   <!-- ABOUT OUR COMPANY -->
+
   <section class="section" id="company">
     <div class="container company-layout">
 
@@ -186,7 +271,9 @@
       </div>
 
       <div class="company-content">
+
         <p class="eyebrow">WHO WE ARE</p>
+
         <h2>About Our Company</h2>
 
         <p>
@@ -208,17 +295,21 @@
           of our approach to making technology more
           accessible and useful in everyday life.
         </p>
+
       </div>
 
     </div>
   </section>
 
   <!-- MISSION AND VISION -->
+
   <section class="section alt">
     <div class="container split">
 
       <article>
+
         <p class="eyebrow">OUR MISSION</p>
+
         <h2>Making technology accessible.</h2>
 
         <p>
@@ -233,10 +324,13 @@
           navigate complex tasks with greater
           confidence and clarity.
         </p>
+
       </article>
 
       <article>
+
         <p class="eyebrow">OUR VISION</p>
+
         <h2>Building for the future.</h2>
 
         <p>
@@ -251,12 +345,14 @@
           and developing useful products for
           individuals and businesses.
         </p>
+
       </article>
 
     </div>
   </section>
 
   <!-- MEET THE FOUNDER -->
+
   <section class="section founder-section" id="founder">
     <div class="container">
 
@@ -268,21 +364,44 @@
 
       <div class="founder-profile">
 
-        <!-- FOUNDER PHOTO -->
-        <div class="founder-portrait">
-          <img
-            src="assets/founder.webp"
-            alt="Iqra Ikram, Founder and CEO of LexIqra"
-            loading="lazy">
+        <!-- FOUNDER BANNER -->
+
+        <div class="founder-banner">
+
+          <!-- ORIGINAL PHOTO -->
+
+          <div class="founder-photo-crop">
+
+            <img
+              src="assets/founder.webp"
+              alt="Iqra Ikram, Founder and CEO of LexIqra"
+              loading="lazy">
+
+          </div>
+
+          <!-- FOUNDER TEXT INSIDE FRAME -->
+
+          <div>
+
+            <h3 class="founder-banner-name">
+              Iqra Ikram
+            </h3>
+
+            <p class="founder-banner-role">
+              Founder and CEO of LexIqra
+            </p>
+
+            <p class="founder-banner-tagline">
+              Building technology for a smarter future.
+            </p>
+
+          </div>
+
         </div>
 
         <!-- FOUNDER BIOGRAPHY -->
-        <div class="founder-content">
 
-          <p class="lead">
-            Building technology for
-            a smarter future.
-          </p>
+        <div class="founder-content">
 
           <p>
             I am the founder of LexIqra,
@@ -313,6 +432,7 @@
           </p>
 
           <!-- FOUNDER LINKEDIN -->
+
           <div class="founder-social">
 
             <a href="https://www.linkedin.com/in/iqra-ikram-law/"
@@ -321,11 +441,15 @@
                aria-label="Connect with Iqra Ikram on LinkedIn">
 
               <span class="social-icon">
+
                 <svg xmlns="http://www.w3.org/2000/svg"
                      viewBox="0 0 24 24"
                      aria-hidden="true">
+
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>
+
                 </svg>
+
               </span>
 
               <span>Connect on LinkedIn</span>
@@ -337,10 +461,12 @@
         </div>
 
       </div>
+
     </div>
   </section>
 
   <!-- OUR FOCUS -->
+
   <section class="section alt">
     <div class="container">
 
@@ -353,35 +479,47 @@
       <div class="cards">
 
         <article class="feature">
+
           <h3>Artificial Intelligence</h3>
+
           <p>
             Exploring intelligent tools
             that simplify everyday tasks.
           </p>
+
         </article>
 
         <article class="feature">
+
           <h3>Software Development</h3>
+
           <p>
             Creating useful and accessible
             digital products.
           </p>
+
         </article>
 
         <article class="feature">
+
           <h3>Innovation</h3>
+
           <p>
             Developing new approaches
             to practical challenges.
           </p>
+
         </article>
 
         <article class="feature">
+
           <h3>Problem-Solving</h3>
+
           <p>
             Applying technology to
             real-world needs.
           </p>
+
         </article>
 
       </div>
@@ -390,6 +528,7 @@
   </section>
 
   <!-- EXPLORE THE APP -->
+
   <section class="section">
     <div class="container center">
 
@@ -405,9 +544,11 @@
       </p>
 
       <div class="actions centered-actions">
+
         <a class="btn primary" href="index.html#features">
           Explore the App
         </a>
+
       </div>
 
     </div>
@@ -416,6 +557,7 @@
 </main>
 
 <!-- FOOTER -->
+
 <footer>
   <div class="container footer-inner">
 
