@@ -12,34 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector("#navigation");
 
   if (toggle && nav) {
-
     toggle.addEventListener("click", () => {
-
       const opened = nav.classList.toggle("open");
-
-      toggle.setAttribute(
-        "aria-expanded",
-        String(opened)
-      );
-
+      toggle.setAttribute("aria-expanded", String(opened));
     });
-
 
     nav.querySelectorAll("a").forEach(link => {
-
       link.addEventListener("click", () => {
-
         nav.classList.remove("open");
-
-        toggle.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
+        toggle.setAttribute("aria-expanded", "false");
       });
-
     });
-
   }
 
 
@@ -50,8 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.querySelector("#year");
 
   if (year) {
-    year.textContent =
-      new Date().getFullYear();
+    year.textContent = new Date().getFullYear();
   }
 
 
@@ -59,68 +41,44 @@ document.addEventListener("DOMContentLoaded", () => {
      LEXIQRA 3D GLOBE
      ===================================================== */
 
-  const canvas =
-    document.getElementById("lexiqra-globe");
-
-
-  /*
-   * Dashboard is only present on the homepage.
-   * Other LexIqra pages can therefore continue using
-   * this same script.js without errors.
-   */
+  const canvas = document.getElementById("lexiqra-globe");
 
   if (!canvas) {
     return;
   }
 
-
-  /*
-   * Three.js must be available.
-   * If it failed to load, the rest of the website
-   * still continues to work normally.
-   */
-
   if (typeof THREE === "undefined") {
-
-    console.warn(
-      "LexIqra globe: Three.js is not available."
-    );
-
+    console.warn("LexIqra globe: Three.js is not available.");
     return;
   }
 
 
   /* =====================================================
-     REDUCED MOTION
+     ACCESSIBILITY
      ===================================================== */
 
-  const reduceMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
 
   /* =====================================================
      SCENE
      ===================================================== */
 
-  const scene =
-    new THREE.Scene();
+  const scene = new THREE.Scene();
 
-
-  const camera =
-    new THREE.PerspectiveCamera(
-      40,
-      1,
-      0.1,
-      100
-    );
-
+  const camera = new THREE.PerspectiveCamera(
+    38,
+    1,
+    0.1,
+    100
+  );
 
   camera.position.set(
     0,
-    0,
-    4.5
+    0.02,
+    4.65
   );
 
 
@@ -128,452 +86,700 @@ document.addEventListener("DOMContentLoaded", () => {
      RENDERER
      ===================================================== */
 
-  const renderer =
-    new THREE.WebGLRenderer({
-
-      canvas: canvas,
-
-      alpha: true,
-
-      antialias: true,
-
-      powerPreference:
-        "high-performance"
-
-    });
-
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: "high-performance"
+  });
 
   renderer.setPixelRatio(
-    Math.min(
-      window.devicePixelRatio || 1,
-      2
-    )
+    Math.min(window.devicePixelRatio || 1, 2)
   );
 
-
-  renderer.setClearColor(
-    0x000000,
-    0
-  );
+  renderer.setClearColor(0x000000, 0);
 
 
   /* =====================================================
-     GLOBE GROUP
+     MAIN GLOBE GROUP
      ===================================================== */
 
-  const globe =
-    new THREE.Group();
-
+  const globe = new THREE.Group();
 
   scene.add(globe);
 
-
-  /*
-   * Slight tilt gives the globe the same
-   * presentation angle as the LexIqra visual.
-   */
-
-  globe.rotation.z =
-    -0.10;
+  globe.rotation.z = -0.12;
+  globe.rotation.x = 0.08;
+  globe.rotation.y = -0.35;
 
 
   /* =====================================================
-     MAIN EARTH
+     EARTH
      ===================================================== */
 
-  const earthGeometry =
-    new THREE.SphereGeometry(
-      1.42,
-      72,
-      72
-    );
+  const earthGeometry = new THREE.SphereGeometry(
+    1.42,
+    96,
+    96
+  );
 
+  const earthMaterial = new THREE.MeshPhongMaterial({
+    color: 0x032a55,
+    emissive: 0x00152d,
+    emissiveIntensity: 0.85,
+    shininess: 38,
+    specular: 0x0a5795,
+    transparent: true,
+    opacity: 0.99
+  });
 
-  const earthMaterial =
-    new THREE.MeshPhongMaterial({
-
-      color:
-        0x063d78,
-
-      emissive:
-        0x001a38,
-
-      emissiveIntensity:
-        0.9,
-
-      shininess:
-        48,
-
-      transparent:
-        true,
-
-      opacity:
-        0.98
-
-    });
-
-
-  const earth =
-    new THREE.Mesh(
-      earthGeometry,
-      earthMaterial
-    );
-
+  const earth = new THREE.Mesh(
+    earthGeometry,
+    earthMaterial
+  );
 
   globe.add(earth);
 
 
   /* =====================================================
-     INNER BLUE GLOW
+     INNER OCEAN DEPTH
      ===================================================== */
 
-  const innerGlowGeometry =
-    new THREE.SphereGeometry(
-      1.435,
-      64,
-      64
-    );
+  const oceanDepthGeometry = new THREE.SphereGeometry(
+    1.425,
+    72,
+    72
+  );
 
+  const oceanDepthMaterial = new THREE.MeshBasicMaterial({
+    color: 0x064f8f,
+    transparent: true,
+    opacity: 0.055,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
 
-  const innerGlowMaterial =
-    new THREE.MeshBasicMaterial({
+  const oceanDepth = new THREE.Mesh(
+    oceanDepthGeometry,
+    oceanDepthMaterial
+  );
 
-      color:
-        0x0a6bc1,
-
-      transparent:
-        true,
-
-      opacity:
-        0.075,
-
-      blending:
-        THREE.AdditiveBlending,
-
-      depthWrite:
-        false
-
-    });
-
-
-  const innerGlow =
-    new THREE.Mesh(
-      innerGlowGeometry,
-      innerGlowMaterial
-    );
-
-
-  globe.add(innerGlow);
+  globe.add(oceanDepth);
 
 
   /* =====================================================
-     GOLD NETWORK GRID
+     SUBTLE TECHNICAL GRID
      ===================================================== */
 
-  const wireGeometry =
-    new THREE.SphereGeometry(
-      1.455,
-      30,
-      20
-    );
+  const gridGeometry = new THREE.SphereGeometry(
+    1.445,
+    48,
+    32
+  );
 
+  const gridMaterial = new THREE.MeshBasicMaterial({
+    color: 0x4ba4df,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.026,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
 
-  const wireMaterial =
-    new THREE.MeshBasicMaterial({
+  const grid = new THREE.Mesh(
+    gridGeometry,
+    gridMaterial
+  );
 
-      color:
-        0xe8b54b,
-
-      wireframe:
-        true,
-
-      transparent:
-        true,
-
-      opacity:
-        0.18,
-
-      depthWrite:
-        false
-
-    });
-
-
-  const wire =
-    new THREE.Mesh(
-      wireGeometry,
-      wireMaterial
-    );
-
-
-  globe.add(wire);
+  globe.add(grid);
 
 
   /* =====================================================
-     OUTER ATMOSPHERE
+     ATMOSPHERIC SHELL
      ===================================================== */
 
-  const atmosphereGeometry =
-    new THREE.SphereGeometry(
-      1.54,
-      72,
-      72
-    );
+  const atmosphereGeometry = new THREE.SphereGeometry(
+    1.53,
+    96,
+    96
+  );
 
+  const atmosphereMaterial = new THREE.MeshBasicMaterial({
+    color: 0x178dff,
+    transparent: true,
+    opacity: 0.07,
+    side: THREE.BackSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
 
-  const atmosphereMaterial =
-    new THREE.MeshBasicMaterial({
-
-      color:
-        0x168cff,
-
-      transparent:
-        true,
-
-      opacity:
-        0.075,
-
-      side:
-        THREE.BackSide,
-
-      blending:
-        THREE.AdditiveBlending,
-
-      depthWrite:
-        false
-
-    });
-
-
-  const atmosphere =
-    new THREE.Mesh(
-      atmosphereGeometry,
-      atmosphereMaterial
-    );
-
+  const atmosphere = new THREE.Mesh(
+    atmosphereGeometry,
+    atmosphereMaterial
+  );
 
   globe.add(atmosphere);
 
 
   /* =====================================================
-     LIGHTS
+     SECOND ATMOSPHERE RIM
      ===================================================== */
 
-  const ambientLight =
-    new THREE.AmbientLight(
-      0x4d7eac,
-      1.65
-    );
-
-
-  scene.add(
-    ambientLight
+  const atmosphereOuterGeometry = new THREE.SphereGeometry(
+    1.58,
+    72,
+    72
   );
 
+  const atmosphereOuterMaterial = new THREE.MeshBasicMaterial({
+    color: 0x0879d7,
+    transparent: true,
+    opacity: 0.025,
+    side: THREE.BackSide,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
 
-  /*
-   * Strong blue light from left.
-   */
-
-  const blueLight =
-    new THREE.PointLight(
-      0x168cff,
-      4.5,
-      15
-    );
-
-
-  blueLight.position.set(
-    -3.5,
-    2.4,
-    4.5
+  const atmosphereOuter = new THREE.Mesh(
+    atmosphereOuterGeometry,
+    atmosphereOuterMaterial
   );
 
-
-  scene.add(
-    blueLight
-  );
-
-
-  /*
-   * Gold light from upper-right.
-   */
-
-  const goldLight =
-    new THREE.PointLight(
-      0xffbd3d,
-      3.4,
-      13
-    );
-
-
-  goldLight.position.set(
-    3.2,
-    2.6,
-    3.5
-  );
-
-
-  scene.add(
-    goldLight
-  );
-
-
-  /*
-   * Small cool light from below.
-   */
-
-  const lowerLight =
-    new THREE.PointLight(
-      0x0d5fae,
-      2,
-      10
-    );
-
-
-  lowerLight.position.set(
-    0,
-    -3,
-    2
-  );
-
-
-  scene.add(
-    lowerLight
-  );
+  globe.add(atmosphereOuter);
 
 
   /* =====================================================
-     RANDOM POINT ON SPHERE
+     LIGHTING
+     ===================================================== */
+
+  const ambientLight = new THREE.AmbientLight(
+    0x315f89,
+    1.45
+  );
+
+  scene.add(ambientLight);
+
+
+  const blueLight = new THREE.PointLight(
+    0x178fff,
+    4.3,
+    14
+  );
+
+  blueLight.position.set(
+    -3.5,
+    2.3,
+    4.5
+  );
+
+  scene.add(blueLight);
+
+
+  const rimLight = new THREE.PointLight(
+    0x0c68bd,
+    2.2,
+    12
+  );
+
+  rimLight.position.set(
+    3.2,
+    -1.8,
+    2.2
+  );
+
+  scene.add(rimLight);
+
+
+  const goldLight = new THREE.PointLight(
+    0xe7ad38,
+    2.2,
+    12
+  );
+
+  goldLight.position.set(
+    3.2,
+    2.5,
+    3.4
+  );
+
+  scene.add(goldLight);
+
+
+  /* =====================================================
+     HELPERS
      ===================================================== */
 
   function randomPointOnSphere(radius) {
 
-    const u =
-      Math.random();
-
-    const v =
-      Math.random();
-
+    const u = Math.random();
+    const v = Math.random();
 
     const theta =
-      2 *
-      Math.PI *
-      u;
-
+      2 * Math.PI * u;
 
     const phi =
-      Math.acos(
-        2 * v - 1
-      );
-
+      Math.acos(2 * v - 1);
 
     return new THREE.Vector3(
+      radius *
+        Math.sin(phi) *
+        Math.cos(theta),
 
       radius *
-      Math.sin(phi) *
-      Math.cos(theta),
+        Math.cos(phi),
 
       radius *
-      Math.cos(phi),
-
-      radius *
-      Math.sin(phi) *
-      Math.sin(theta)
-
+        Math.sin(phi) *
+        Math.sin(theta)
     );
+  }
 
+
+  function latLonToVector3(
+    latitude,
+    longitude,
+    radius
+  ) {
+
+    const lat =
+      latitude * Math.PI / 180;
+
+    const lon =
+      -longitude * Math.PI / 180;
+
+    return new THREE.Vector3(
+      radius *
+        Math.cos(lat) *
+        Math.cos(lon),
+
+      radius *
+        Math.sin(lat),
+
+      radius *
+        Math.cos(lat) *
+        Math.sin(lon)
+    );
   }
 
 
   /* =====================================================
-     GOLD NODES
+     WORLD / CONTINENT LIGHT DATA
+
+     These clusters make the illuminated surface feel
+     less random and much more like a populated Earth.
      ===================================================== */
 
-  const nodes = [];
+  const regions = [
+
+    /* EUROPE */
+
+    {
+      latMin: 36,
+      latMax: 61,
+      lonMin: -10,
+      lonMax: 35,
+      amount: 290
+    },
+
+    /* UNITED KINGDOM / NORTH WEST EUROPE */
+
+    {
+      latMin: 49,
+      latMax: 58,
+      lonMin: -8,
+      lonMax: 12,
+      amount: 130
+    },
+
+    /* NORTH AFRICA */
+
+    {
+      latMin: 16,
+      latMax: 36,
+      lonMin: -15,
+      lonMax: 42,
+      amount: 120
+    },
+
+    /* AFRICA */
+
+    {
+      latMin: -34,
+      latMax: 17,
+      lonMin: -17,
+      lonMax: 44,
+      amount: 150
+    },
+
+    /* MIDDLE EAST */
+
+    {
+      latMin: 18,
+      latMax: 40,
+      lonMin: 34,
+      lonMax: 62,
+      amount: 125
+    },
+
+    /* SOUTH ASIA */
+
+    {
+      latMin: 7,
+      latMax: 35,
+      lonMin: 65,
+      lonMax: 91,
+      amount: 175
+    },
+
+    /* EAST ASIA */
+
+    {
+      latMin: 20,
+      latMax: 50,
+      lonMin: 95,
+      lonMax: 145,
+      amount: 185
+    },
+
+    /* NORTH AMERICA */
+
+    {
+      latMin: 25,
+      latMax: 57,
+      lonMin: -125,
+      lonMax: -67,
+      amount: 180
+    },
+
+    /* SOUTH AMERICA */
+
+    {
+      latMin: -45,
+      latMax: 10,
+      lonMin: -80,
+      lonMax: -35,
+      amount: 125
+    }
+
+  ];
 
 
-  const nodeGeometry =
-    new THREE.SphereGeometry(
-      0.025,
-      12,
-      12
-    );
+  /* =====================================================
+     MICRO CITY LIGHTS
+     ===================================================== */
+
+  const cityPositions = [];
+
+  regions.forEach(region => {
+
+    for (
+      let i = 0;
+      i < region.amount;
+      i++
+    ) {
+
+      const latitude =
+        region.latMin +
+        Math.random() *
+        (region.latMax - region.latMin);
+
+      const longitude =
+        region.lonMin +
+        Math.random() *
+        (region.lonMax - region.lonMin);
+
+      const point =
+        latLonToVector3(
+          latitude,
+          longitude,
+          1.455 +
+          Math.random() * 0.012
+        );
+
+      cityPositions.push(
+        point.x,
+        point.y,
+        point.z
+      );
+    }
+  });
 
 
-  const nodeMaterial =
-    new THREE.MeshBasicMaterial({
+  const cityGeometry =
+    new THREE.BufferGeometry();
 
-      color:
-        0xffc857
+  cityGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      cityPositions,
+      3
+    )
+  );
 
+
+  const cityMaterial =
+    new THREE.PointsMaterial({
+      color: 0xa8ddff,
+      size: 0.011,
+      transparent: true,
+      opacity: 0.76,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true
     });
 
 
-  for (
-    let i = 0;
-    i < 52;
-    i++
-  ) {
-
-    const point =
-      randomPointOnSphere(
-        1.49
-      );
-
-
-    const node =
-      new THREE.Mesh(
-        nodeGeometry,
-        nodeMaterial
-      );
-
-
-    node.position.copy(
-      point
+  const cityLights =
+    new THREE.Points(
+      cityGeometry,
+      cityMaterial
     );
 
-
-    node.userData.phase =
-      Math.random() *
-      Math.PI *
-      2;
-
-
-    node.userData.speed =
-      0.002 +
-      Math.random() *
-      0.002;
-
-
-    globe.add(
-      node
-    );
-
-
-    nodes.push(
-      node
-    );
-
-  }
+  globe.add(cityLights);
 
 
   /* =====================================================
-     CONNECTION ARCS
+     SMALL GOLD SURFACE LIGHTS
+     ===================================================== */
+
+  const goldPositions = [];
+
+  for (
+    let i = 0;
+    i < 260;
+    i++
+  ) {
+
+    const region =
+      regions[
+        Math.floor(
+          Math.random() *
+          regions.length
+        )
+      ];
+
+    const latitude =
+      region.latMin +
+      Math.random() *
+      (region.latMax - region.latMin);
+
+    const longitude =
+      region.lonMin +
+      Math.random() *
+      (region.lonMax - region.lonMin);
+
+    const point =
+      latLonToVector3(
+        latitude,
+        longitude,
+        1.47
+      );
+
+    goldPositions.push(
+      point.x,
+      point.y,
+      point.z
+    );
+  }
+
+
+  const goldPointGeometry =
+    new THREE.BufferGeometry();
+
+  goldPointGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      goldPositions,
+      3
+    )
+  );
+
+
+  const goldPointMaterial =
+    new THREE.PointsMaterial({
+      color: 0xf4c45e,
+      size: 0.009,
+      transparent: true,
+      opacity: 0.63,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true
+    });
+
+
+  const goldSurfaceLights =
+    new THREE.Points(
+      goldPointGeometry,
+      goldPointMaterial
+    );
+
+  globe.add(goldSurfaceLights);
+
+
+  /* =====================================================
+     IMPORTANT NETWORK LOCATIONS
+     ===================================================== */
+
+  const networkLocations = [
+
+    /* London */
+    [51.5074, -0.1278],
+
+    /* Manchester */
+    [53.4808, -2.2426],
+
+    /* Paris */
+    [48.8566, 2.3522],
+
+    /* Amsterdam */
+    [52.3676, 4.9041],
+
+    /* Berlin */
+    [52.5200, 13.4050],
+
+    /* Warsaw */
+    [52.2297, 21.0122],
+
+    /* Madrid */
+    [40.4168, -3.7038],
+
+    /* Rome */
+    [41.9028, 12.4964],
+
+    /* Dubai */
+    [25.2048, 55.2708],
+
+    /* Islamabad */
+    [33.6844, 73.0479],
+
+    /* Karachi */
+    [24.8607, 67.0011],
+
+    /* Delhi */
+    [28.6139, 77.2090],
+
+    /* Singapore */
+    [1.3521, 103.8198],
+
+    /* Tokyo */
+    [35.6762, 139.6503],
+
+    /* New York */
+    [40.7128, -74.0060],
+
+    /* Toronto */
+    [43.6532, -79.3832],
+
+    /* Los Angeles */
+    [34.0522, -118.2437],
+
+    /* São Paulo */
+    [-23.5505, -46.6333],
+
+    /* Cape Town */
+    [-33.9249, 18.4241],
+
+    /* Nairobi */
+    [-1.2921, 36.8219]
+
+  ];
+
+
+  const hubs = [];
+
+
+  const hubGeometry =
+    new THREE.SphereGeometry(
+      0.014,
+      10,
+      10
+    );
+
+
+  const hubMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0xffc65a,
+      transparent: true,
+      opacity: 0.92
+    });
+
+
+  networkLocations.forEach(
+    (location, index) => {
+
+      const position =
+        latLonToVector3(
+          location[0],
+          location[1],
+          1.49
+        );
+
+      const hub =
+        new THREE.Mesh(
+          hubGeometry,
+          hubMaterial
+        );
+
+      hub.position.copy(position);
+
+      hub.userData.phase =
+        Math.random() *
+        Math.PI *
+        2;
+
+      hub.userData.speed =
+        0.002 +
+        Math.random() *
+        0.0015;
+
+      hub.userData.index =
+        index;
+
+      globe.add(hub);
+
+      hubs.push(hub);
+    }
+  );
+
+
+  /* =====================================================
+     NETWORK ARCS
      ===================================================== */
 
   const arcs = [];
 
 
   function createArc(
-    start,
-    end
+    startIndex,
+    endIndex
   ) {
 
-    /*
-     * Midpoint is pushed away from Earth
-     * to produce the flight-path curve.
-     */
+    const start =
+      latLonToVector3(
+        networkLocations[startIndex][0],
+        networkLocations[startIndex][1],
+        1.495
+      );
+
+    const end =
+      latLonToVector3(
+        networkLocations[endIndex][0],
+        networkLocations[endIndex][1],
+        1.495
+      );
+
+
+    const distance =
+      start.distanceTo(end);
+
+
+    const height =
+      1.60 +
+      Math.min(
+        distance * 0.16,
+        0.40
+      );
+
 
     const middle =
       start
@@ -581,11 +787,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .add(end)
         .multiplyScalar(0.5)
         .normalize()
-        .multiplyScalar(
-          1.85 +
-          Math.random() *
-          0.25
-        );
+        .multiplyScalar(height);
 
 
     const curve =
@@ -597,36 +799,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const points =
-      curve.getPoints(
-        64
-      );
+      curve.getPoints(80);
 
 
     const geometry =
       new THREE.BufferGeometry()
-        .setFromPoints(
-          points
-        );
+        .setFromPoints(points);
 
 
     const material =
       new THREE.LineBasicMaterial({
-
-        color:
-          0xe8ad37,
-
-        transparent:
-          true,
-
-        opacity:
-          0.38,
-
-        blending:
-          THREE.AdditiveBlending,
-
-        depthWrite:
-          false
-
+        color: 0xe5ad42,
+        transparent: true,
+        opacity: 0.25,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       });
 
 
@@ -637,38 +824,28 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
 
-    globe.add(
-      line
-    );
+    globe.add(line);
 
 
     /* -------------------------------------
-       MOVING GOLD SPARK
+       SMALL MOVING SPARK
        ------------------------------------- */
 
     const sparkGeometry =
       new THREE.SphereGeometry(
-        0.036,
-        12,
-        12
+        0.016,
+        8,
+        8
       );
 
 
     const sparkMaterial =
       new THREE.MeshBasicMaterial({
-
-        color:
-          0xffe6a2,
-
-        transparent:
-          true,
-
-        opacity:
-          1,
-
-        blending:
-          THREE.AdditiveBlending
-
+        color: 0xffe5a0,
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       });
 
 
@@ -679,41 +856,28 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
 
-    globe.add(
-      spark
-    );
+    globe.add(spark);
 
 
     /* -------------------------------------
-       SPARK HALO
+       SMALL SPARK HALO
        ------------------------------------- */
 
     const haloGeometry =
       new THREE.SphereGeometry(
-        0.065,
-        12,
-        12
+        0.030,
+        8,
+        8
       );
 
 
     const haloMaterial =
       new THREE.MeshBasicMaterial({
-
-        color:
-          0xffc84c,
-
-        transparent:
-          true,
-
-        opacity:
-          0.20,
-
-        blending:
-          THREE.AdditiveBlending,
-
-        depthWrite:
-          false
-
+        color: 0xf4bb48,
+        transparent: true,
+        opacity: 0.13,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       });
 
 
@@ -724,142 +888,125 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
 
-    globe.add(
-      halo
-    );
+    globe.add(halo);
 
 
     arcs.push({
-
-      curve: curve,
-
-      line: line,
-
-      spark: spark,
-
-      halo: halo,
-
-      progress:
-        Math.random(),
-
+      curve,
+      line,
+      spark,
+      halo,
+      progress: Math.random(),
       speed:
-        0.0014 +
+        0.00075 +
         Math.random() *
-        0.0018
-
+        0.00085
     });
-
   }
 
 
   /* =====================================================
-     CREATE NETWORK CONNECTIONS
+     CURATED CONNECTIONS
      ===================================================== */
 
-  for (
-    let i = 0;
-    i < 19;
-    i++
-  ) {
+  const connections = [
 
-    const start =
-      randomPointOnSphere(
-        1.50
-      );
+    [0, 2],
+    [0, 3],
+    [0, 5],
+    [0, 8],
+    [0, 9],
+    [0, 14],
+
+    [2, 4],
+    [2, 6],
+    [3, 4],
+
+    [5, 9],
+
+    [8, 9],
+    [8, 12],
+
+    [9, 10],
+    [9, 11],
+
+    [11, 12],
+
+    [12, 13],
+
+    [14, 15],
+    [14, 16],
+    [14, 17],
+
+    [18, 19]
+
+  ];
 
 
-    const end =
-      randomPointOnSphere(
-        1.50
-      );
-
-
+  connections.forEach(connection => {
     createArc(
-      start,
-      end
+      connection[0],
+      connection[1]
     );
-
-  }
+  });
 
 
   /* =====================================================
-     LARGE ORBIT RINGS
+     SUBTLE OUTER ORBITS
      ===================================================== */
 
   const orbitGroup =
     new THREE.Group();
 
-
-  globe.add(
-    orbitGroup
-  );
+  globe.add(orbitGroup);
 
 
   function createOrbit(
     radius,
+    flatten,
     rotationX,
     rotationY,
+    rotationZ,
     opacity
   ) {
 
     const curve =
       new THREE.EllipseCurve(
-
         0,
         0,
-
         radius,
-        radius * 0.38,
-
+        radius * flatten,
         0,
         Math.PI * 2,
-
         false,
-
         0
-
       );
 
 
     const points =
       curve
-        .getPoints(120)
-        .map(point => {
-
-          return new THREE.Vector3(
+        .getPoints(160)
+        .map(point =>
+          new THREE.Vector3(
             point.x,
             point.y,
             0
-          );
-
-        });
+          )
+        );
 
 
     const geometry =
       new THREE.BufferGeometry()
-        .setFromPoints(
-          points
-        );
+        .setFromPoints(points);
 
 
     const material =
       new THREE.LineBasicMaterial({
-
-        color:
-          0xdca53b,
-
-        transparent:
-          true,
-
-        opacity:
-          opacity,
-
-        blending:
-          THREE.AdditiveBlending,
-
-        depthWrite:
-          false
-
+        color: 0xdba63d,
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       });
 
 
@@ -873,49 +1020,42 @@ document.addEventListener("DOMContentLoaded", () => {
     orbit.rotation.x =
       rotationX;
 
-
     orbit.rotation.y =
       rotationY;
 
+    orbit.rotation.z =
+      rotationZ;
 
-    orbitGroup.add(
-      orbit
-    );
 
+    orbitGroup.add(orbit);
   }
 
 
   createOrbit(
-    1.88,
-    0.45,
-    0.35,
-    0.28
+    1.83,
+    0.34,
+    0.48,
+    0.20,
+    0.15,
+    0.14
   );
 
 
   createOrbit(
-    1.95,
-    -0.55,
-    0.85,
-    0.20
-  );
-
-
-  createOrbit(
-    1.78,
-    1.15,
-    -0.45,
-    0.18
+    1.91,
+    0.28,
+    -0.58,
+    0.75,
+    -0.12,
+    0.10
   );
 
 
   /* =====================================================
-     FLOATING PARTICLES
+     FLOATING SPACE PARTICLES
      ===================================================== */
 
-  const particleCount =
-    90;
-
+  const particleCount = 115;
 
   const particlePositions =
     new Float32Array(
@@ -930,31 +1070,26 @@ document.addEventListener("DOMContentLoaded", () => {
   ) {
 
     const radius =
-      2 +
+      1.9 +
       Math.random() *
-      1.7;
+      1.9;
 
 
     const point =
-      randomPointOnSphere(
-        radius
-      );
+      randomPointOnSphere(radius);
 
 
     particlePositions[
       i * 3
     ] = point.x;
 
-
     particlePositions[
       i * 3 + 1
     ] = point.y;
 
-
     particlePositions[
       i * 3 + 2
     ] = point.z;
-
   }
 
 
@@ -963,38 +1098,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   particleGeometry.setAttribute(
-
     "position",
-
     new THREE.BufferAttribute(
       particlePositions,
       3
     )
-
   );
 
 
   const particleMaterial =
     new THREE.PointsMaterial({
-
-      color:
-        0xe8b54b,
-
-      size:
-        0.018,
-
-      transparent:
-        true,
-
-      opacity:
-        0.55,
-
-      blending:
-        THREE.AdditiveBlending,
-
-      depthWrite:
-        false
-
+      color: 0xe5b24b,
+      size: 0.010,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
 
 
@@ -1005,9 +1124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 
-  scene.add(
-    particles
-  );
+  scene.add(particles);
 
 
   /* =====================================================
@@ -1019,7 +1136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const parent =
       canvas.parentElement;
 
-
     if (!parent) {
       return;
     }
@@ -1027,7 +1143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const width =
       parent.clientWidth;
-
 
     const height =
       parent.clientHeight;
@@ -1053,7 +1168,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     camera.updateProjectionMatrix();
-
   }
 
 
@@ -1071,43 +1185,30 @@ document.addEventListener("DOMContentLoaded", () => {
      VISIBILITY OPTIMISATION
      ===================================================== */
 
-  let globeVisible =
-    true;
+  let globeVisible = true;
 
 
   if (
-    "IntersectionObserver"
-    in window
+    "IntersectionObserver" in window
   ) {
 
     const observer =
       new IntersectionObserver(
-
         entries => {
 
-          entries.forEach(
-            entry => {
-
-              globeVisible =
-                entry.isIntersecting;
-
-            }
-          );
+          entries.forEach(entry => {
+            globeVisible =
+              entry.isIntersecting;
+          });
 
         },
-
         {
-          threshold:
-            0.01
+          threshold: 0.01
         }
-
       );
 
 
-    observer.observe(
-      canvas
-    );
-
+    observer.observe(canvas);
   }
 
 
@@ -1121,12 +1222,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function animate(time) {
 
-    requestAnimationFrame(
-      animate
-    );
+    requestAnimationFrame(animate);
 
 
     if (!globeVisible) {
+
+      lastTime = time;
+
       return;
     }
 
@@ -1138,152 +1240,165 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
 
-    lastTime =
-      time;
+    lastTime = time;
 
 
     if (!reduceMotion) {
 
       /* -------------------------------------
-         EARTH ROTATION
+         SLOW EARTH ROTATION
          ------------------------------------- */
 
       globe.rotation.y +=
-        0.000045 *
+        0.000032 *
         delta;
 
 
       globe.rotation.x =
+        0.08 +
         Math.sin(
-          time *
-          0.00015
+          time * 0.00012
         ) *
-        0.035;
+        0.018;
 
 
       /* -------------------------------------
-         ORBIT MOVEMENT
+         VERY SUBTLE GRID MOVEMENT
+         ------------------------------------- */
+
+      grid.rotation.y +=
+        0.000003 *
+        delta;
+
+
+      /* -------------------------------------
+         CITY LIGHT PULSE
+         ------------------------------------- */
+
+      cityMaterial.opacity =
+        0.70 +
+        Math.sin(
+          time * 0.0011
+        ) *
+        0.06;
+
+
+      goldPointMaterial.opacity =
+        0.57 +
+        Math.sin(
+          time * 0.0015
+        ) *
+        0.07;
+
+
+      /* -------------------------------------
+         HUB PULSE
+         ------------------------------------- */
+
+      hubs.forEach(hub => {
+
+        const pulse =
+          1 +
+          Math.sin(
+            time *
+              hub.userData.speed +
+              hub.userData.phase
+          ) *
+          0.30;
+
+
+        hub.scale.setScalar(
+          Math.max(
+            0.72,
+            pulse
+          )
+        );
+      });
+
+
+      /* -------------------------------------
+         MOVING NETWORK SPARKS
+         ------------------------------------- */
+
+      arcs.forEach(arc => {
+
+        arc.progress +=
+          arc.speed *
+          (delta / 16.67);
+
+
+        if (
+          arc.progress > 1
+        ) {
+          arc.progress = 0;
+        }
+
+
+        const position =
+          arc.curve.getPoint(
+            arc.progress
+          );
+
+
+        arc.spark.position.copy(
+          position
+        );
+
+
+        arc.halo.position.copy(
+          position
+        );
+
+
+        const pulse =
+          0.85 +
+          Math.sin(
+            time * 0.006 +
+            arc.progress * 8
+          ) *
+          0.14;
+
+
+        arc.spark.scale.setScalar(
+          pulse
+        );
+
+
+        arc.halo.scale.setScalar(
+          0.9 +
+          pulse * 0.20
+        );
+      });
+
+
+      /* -------------------------------------
+         ORBITS
          ------------------------------------- */
 
       orbitGroup.rotation.y +=
-        0.000018 *
+        0.000009 *
         delta;
 
 
       orbitGroup.rotation.z +=
-        0.000008 *
+        0.000004 *
         delta;
 
 
       /* -------------------------------------
-         FLOATING PARTICLES
+         BACKGROUND PARTICLES
          ------------------------------------- */
 
       particles.rotation.y -=
-        0.000012 *
+        0.000006 *
         delta;
 
 
       particles.rotation.x =
         Math.sin(
-          time *
-          0.00008
+          time * 0.00006
         ) *
-        0.05;
-
-
-      /* -------------------------------------
-         PULSING GOLD NODES
-         ------------------------------------- */
-
-      nodes.forEach(
-        node => {
-
-          const pulse =
-            1 +
-            Math.sin(
-              time *
-              node.userData.speed +
-              node.userData.phase
-            ) *
-            0.55;
-
-
-          node.scale.setScalar(
-            Math.max(
-              0.55,
-              pulse
-            )
-          );
-
-        }
-      );
-
-
-      /* -------------------------------------
-         MOVING SPARKS
-         ------------------------------------- */
-
-      arcs.forEach(
-        arc => {
-
-          arc.progress +=
-            arc.speed *
-            (delta / 16.67);
-
-
-          if (
-            arc.progress >
-            1
-          ) {
-
-            arc.progress =
-              0;
-
-          }
-
-
-          const position =
-            arc.curve.getPoint(
-              arc.progress
-            );
-
-
-          arc.spark.position.copy(
-            position
-          );
-
-
-          arc.halo.position.copy(
-            position
-          );
-
-
-          const pulse =
-            1 +
-            Math.sin(
-              time *
-              0.008 +
-              arc.progress *
-              10
-            ) *
-            0.25;
-
-
-          arc.spark.scale.setScalar(
-            pulse
-          );
-
-
-          arc.halo.scale.setScalar(
-            0.85 +
-            pulse *
-            0.35
-          );
-
-        }
-      );
-
+        0.025;
     }
 
 
@@ -1291,7 +1406,6 @@ document.addEventListener("DOMContentLoaded", () => {
       scene,
       camera
     );
-
   }
 
 
