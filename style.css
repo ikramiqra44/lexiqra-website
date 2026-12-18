@@ -734,12 +734,16 @@ p {
 
   display: block;
 
-  width: clamp(550px, 46vw, 710px);
+  /* JESZCZE WIĘKSZY */
+  width: clamp(620px, 52vw, 790px);
   max-width: none;
   height: auto;
 
-  top: 255px;
-  right: 55px;
+  /* prawie ta sama wysokość */
+  top: 245px;
+
+  /* MOCNIEJ W LEWO */
+  right: 125px;
 
   object-fit: contain;
 
