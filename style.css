@@ -2374,3 +2374,333 @@ footer a:hover {
   }
 
 }
+
+/* =====================================================
+   LEXIQRA HERO – FINAL VISUAL ADJUSTMENT
+   Smaller globe + MP4 clearly in front
+   ===================================================== */
+
+
+/* HERO */
+
+.live-hero.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+
+/* =====================================================
+   GLOBE BACKGROUND
+   ===================================================== */
+
+.hero-globe-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+.hero-globe-background .globe-wrap {
+  position: absolute;
+
+  width: clamp(560px, 48vw, 760px);
+  height: clamp(560px, 48vw, 760px);
+
+  top: 50%;
+  right: -70px;
+
+  transform: translateY(-50%);
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+.hero-globe-background #lexiqra-globe {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  opacity: 0.72;
+
+  filter:
+    drop-shadow(
+      0 0 18px
+      rgba(0, 122, 255, 0.24)
+    )
+    drop-shadow(
+      0 0 55px
+      rgba(0, 104, 255, 0.12)
+    );
+}
+
+
+.hero-globe-background .globe-glow {
+  position: absolute;
+
+  width: 72%;
+  height: 72%;
+
+  left: 14%;
+  top: 14%;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(20, 127, 255, 0.14) 0%,
+      rgba(4, 70, 145, 0.06) 48%,
+      transparent 74%
+    );
+
+  box-shadow:
+    0 0 90px
+    rgba(0, 116, 255, 0.14);
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   HERO CONTENT
+   ===================================================== */
+
+.live-main-hero-inner {
+  position: relative;
+
+  z-index: 10;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(340px, 0.85fr);
+
+  align-items: center;
+
+  gap: clamp(50px, 6vw, 90px);
+}
+
+
+/* LEFT TEXT */
+
+.live-main-copy {
+  position: relative;
+  z-index: 20;
+
+  max-width: 720px;
+}
+
+
+/* =====================================================
+   VIDEO
+   ===================================================== */
+
+.live-main-video {
+  position: relative;
+
+  z-index: 30;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+
+.live-main-video video {
+  position: relative;
+
+  z-index: 31;
+
+  display: block;
+
+  width: 100%;
+  max-width: 400px;
+
+  max-height: 520px;
+
+  object-fit: contain;
+
+  background: rgba(2, 10, 22, 0.96);
+
+  border:
+    1px solid
+    rgba(203, 166, 90, 0.45);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 28px 70px
+    rgba(0, 0, 0, 0.55),
+
+    0 0 35px
+    rgba(4, 75, 155, 0.18);
+
+  overflow: hidden;
+}
+
+
+/* subtle glow behind video */
+
+.live-main-video::before {
+  content: "";
+
+  position: absolute;
+
+  width: 90%;
+  height: 85%;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(6, 91, 190, 0.20) 0%,
+      rgba(5, 59, 125, 0.08) 45%,
+      transparent 72%
+    );
+
+  filter: blur(18px);
+
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   DARK LEFT OVERLAY
+   Keeps text readable while globe remains visible
+   ===================================================== */
+
+.live-hero.hero::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+
+      rgba(4, 20, 43, 0.96) 0%,
+
+      rgba(4, 20, 43, 0.88) 34%,
+
+      rgba(4, 20, 43, 0.48) 58%,
+
+      rgba(4, 20, 43, 0.10) 82%,
+
+      transparent 100%
+    );
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 960px) {
+
+  .live-main-hero-inner {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+
+  .live-main-video {
+    justify-content: center;
+  }
+
+
+  .live-main-video video {
+    width: min(100%, 420px);
+
+    max-width: 420px;
+  }
+
+
+  .hero-globe-background .globe-wrap {
+    width: 650px;
+    height: 650px;
+
+    top: 65%;
+    right: -230px;
+  }
+
+
+  .live-hero.hero::before {
+    background:
+      linear-gradient(
+        180deg,
+
+        rgba(4, 20, 43, 0.96) 0%,
+
+        rgba(4, 20, 43, 0.84) 48%,
+
+        rgba(4, 20, 43, 0.36) 75%,
+
+        rgba(4, 20, 43, 0.14) 100%
+      );
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 640px) {
+
+  .hero-globe-background .globe-wrap {
+    width: 520px;
+    height: 520px;
+
+    top: 72%;
+    right: -270px;
+  }
+
+
+  .hero-globe-background #lexiqra-globe {
+    opacity: 0.58;
+  }
+
+
+  .live-main-video video {
+    width: 100%;
+
+    max-width: 390px;
+
+    max-height: 500px;
+  }
+
+
+  .live-main-video::before {
+    width: 110%;
+    height: 100%;
+  }
+
+}
+
