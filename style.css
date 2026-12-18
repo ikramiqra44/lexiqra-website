@@ -734,32 +734,24 @@ p {
 
   display: block;
 
-  width: clamp(500px, 42vw, 650px);
+  width: clamp(550px, 46vw, 710px);
   max-width: none;
   height: auto;
 
-  top: 265px;
-  right: -5px;
+  top: 255px;
+  right: 55px;
 
   object-fit: contain;
 
   pointer-events: none;
 
   transform: none;
-
   transform-origin: center center;
 
   filter:
-    drop-shadow(
-      0 28px 34px
-      rgba(0, 0, 0, .46)
-    )
-    drop-shadow(
-      0 5px 16px
-      rgba(230, 180, 69, .10)
-    );
+    drop-shadow(0 28px 34px rgba(0, 0, 0, .46))
+    drop-shadow(0 5px 16px rgba(230, 180, 69, .10));
 }
-
 
 /* =====================================================
    GOLD LIGHT TRAILS
