@@ -2704,3 +2704,275 @@ footer a:hover {
 
 }
 
+/* =====================================================
+   HERO STACKING FIX
+   FORCE VIDEO ABOVE EVERY GLOBE LAYER
+   ===================================================== */
+
+.live-hero.hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+
+
+/* -----------------------------------------------------
+   ALL BACKGROUND EFFECTS
+   ----------------------------------------------------- */
+
+.live-grid-overlay,
+.live-star-field {
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* -----------------------------------------------------
+   COMPLETE GLOBE CONTAINER
+   ----------------------------------------------------- */
+
+.hero-globe-background {
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  z-index: 1 !important;
+
+  pointer-events: none !important;
+
+  overflow: hidden !important;
+
+  isolation: isolate !important;
+}
+
+
+/* globe wrapper */
+
+.hero-globe-background .globe-wrap {
+  position: absolute !important;
+
+  z-index: 1 !important;
+
+  width: clamp(560px, 48vw, 760px) !important;
+  height: clamp(560px, 48vw, 760px) !important;
+
+  top: 50% !important;
+  right: -70px !important;
+
+  transform: translateY(-50%) !important;
+
+  pointer-events: none !important;
+}
+
+
+/* THREE.JS CANVAS */
+
+.hero-globe-background #lexiqra-globe {
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  z-index: 1 !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  opacity: 0.72 !important;
+
+  pointer-events: none !important;
+}
+
+
+/* GLOBE GLOW MUST STAY BEHIND CANVAS */
+
+.hero-globe-background .globe-glow {
+  position: absolute !important;
+
+  z-index: 0 !important;
+
+  width: 72% !important;
+  height: 72% !important;
+
+  left: 14% !important;
+  top: 14% !important;
+
+  pointer-events: none !important;
+}
+
+
+/* -----------------------------------------------------
+   DARK HERO OVERLAY
+   STILL BELOW CONTENT
+   ----------------------------------------------------- */
+
+.live-hero.hero::before {
+  content: "" !important;
+
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  z-index: 5 !important;
+
+  pointer-events: none !important;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 20, 43, 0.96) 0%,
+      rgba(4, 20, 43, 0.87) 35%,
+      rgba(4, 20, 43, 0.42) 62%,
+      rgba(4, 20, 43, 0.08) 100%
+    ) !important;
+}
+
+
+/* Disable any second pseudo-layer that could cover video */
+
+.live-hero.hero::after {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* -----------------------------------------------------
+   ENTIRE CONTENT LAYER
+   ----------------------------------------------------- */
+
+.live-main-hero-inner {
+  position: relative !important;
+
+  z-index: 50 !important;
+
+  isolation: isolate !important;
+}
+
+
+/* TEXT */
+
+.live-main-copy {
+  position: relative !important;
+
+  z-index: 51 !important;
+}
+
+
+/* -----------------------------------------------------
+   VIDEO CONTAINER
+   ----------------------------------------------------- */
+
+.live-main-video {
+  position: relative !important;
+
+  z-index: 100 !important;
+
+  isolation: isolate !important;
+
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  opacity: 1 !important;
+
+  transform: translateZ(0);
+
+  pointer-events: auto !important;
+}
+
+
+/* REMOVE GLOW FROM VIDEO CONTAINER FOR NOW */
+
+.live-main-video::before,
+.live-main-video::after {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* -----------------------------------------------------
+   ACTUAL MP4
+   ----------------------------------------------------- */
+
+.live-main-video video {
+  position: relative !important;
+
+  z-index: 101 !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 400px !important;
+
+  height: auto !important;
+  max-height: 520px !important;
+
+  object-fit: contain !important;
+
+  opacity: 1 !important;
+
+  background: #020a16 !important;
+
+  border:
+    1px solid
+    rgba(203, 166, 90, 0.55) !important;
+
+  border-radius: 18px !important;
+
+  box-shadow:
+    0 30px 75px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+
+  transform: translateZ(1px);
+
+  pointer-events: auto !important;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 960px) {
+
+  .hero-globe-background .globe-wrap {
+    width: 650px !important;
+    height: 650px !important;
+
+    top: 65% !important;
+    right: -230px !important;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 640px) {
+
+  .hero-globe-background .globe-wrap {
+    width: 520px !important;
+    height: 520px !important;
+
+    top: 72% !important;
+    right: -270px !important;
+  }
+
+
+  .hero-globe-background #lexiqra-globe {
+    opacity: 0.55 !important;
+  }
+
+
+  .live-main-video video {
+    max-width: 390px !important;
+  }
+
+}
+
+
