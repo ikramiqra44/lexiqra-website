@@ -669,55 +669,35 @@ p {
   pointer-events: none;
 }
 
-#lexiqra-globe {
-  position: relative;
+.lex-laptop-image {
+  position: absolute;
 
-  z-index: 3;
+  z-index: 20;
 
   display: block;
 
-  width: 100% !important;
-  height: 100% !important;
+  /* trochę większy */
+  width: clamp(660px, 55vw, 840px);
+  max-width: none;
+  height: auto;
 
-  filter:
-    drop-shadow(0 0 14px rgba(0, 122, 255, .30))
-    drop-shadow(0 0 46px rgba(0, 104, 255, .15));
-}
+  /* wyżej */
+  top: 205px;
 
-.globe-glow {
-  position: absolute;
+  /* trochę bardziej w lewo */
+  right: 155px;
 
-  z-index: 1;
-
-  width: 74%;
-  height: 74%;
-
-  left: 13%;
-  top: 13%;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(20, 127, 255, .17) 0%,
-      rgba(4, 70, 145, .07) 48%,
-      transparent 73%
-    );
-
-  box-shadow:
-    0 0 105px
-    rgba(0, 116, 255, .18);
+  object-fit: contain;
 
   pointer-events: none;
 
-  animation:
-    lexGlobeGlow
-    4s
-    ease-in-out
-    infinite;
-}
+  transform: none;
+  transform-origin: center center;
 
+  filter:
+    drop-shadow(0 28px 34px rgba(0, 0, 0, .46))
+    drop-shadow(0 5px 16px rgba(230, 180, 69, .10));
+}
 
 /* =====================================================
    REAL LAPTOP PNG
