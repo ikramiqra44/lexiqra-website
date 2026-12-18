@@ -722,12 +722,9 @@ p {
 /* =====================================================
    REAL LAPTOP PNG
 
-   IMPORTANT:
-   HTML uses:
-   assets/lexiqra-laptop.png
-
    Laptop is ABOVE the 3D globe.
-   It is smaller and slightly lower.
+   Enlarged and moved upward to match
+   the original LexIqra composition.
    ===================================================== */
 
 .lex-laptop-image {
@@ -737,12 +734,12 @@ p {
 
   display: block;
 
-  width: clamp(430px, 36vw, 560px);
+  width: clamp(500px, 42vw, 650px);
   max-width: none;
   height: auto;
 
-  top: 330px;
-  right: 15px;
+  top: 265px;
+  right: -5px;
 
   object-fit: contain;
 
@@ -766,7 +763,6 @@ p {
 
 /* =====================================================
    GOLD LIGHT TRAILS
-   Trails stay behind laptop but above background.
    ===================================================== */
 
 .visual-light-trail {
@@ -1785,13 +1781,16 @@ footer a:hover {
 
   .lex-laptop-image {
     width:
-      490px;
+      570px;
+
+    max-width:
+      none;
 
     right:
-      0;
+      -5px;
 
     top:
-      330px;
+      270px;
 
     z-index:
       20;
@@ -1863,15 +1862,15 @@ footer a:hover {
   .lex-laptop-image {
     width:
       min(
-        520px,
-        78vw
+        590px,
+        84vw
       );
 
     max-width:
       none;
 
     top:
-      330px;
+      285px;
 
     right:
       50%;
