@@ -2451,11 +2451,11 @@ footer a:hover {
 
   z-index: 1;
 
-width: clamp(950px, 80vw, 1250px);
-height: clamp(950px, 80vw, 1250px);
+width: clamp(780px, 65vw, 1000px);
+height: clamp(780px, 65vw, 1000px);
 
-top: -100px;
-right: -180px;
+top: -40px;
+right: -100px;
 
   transform: none;
 
