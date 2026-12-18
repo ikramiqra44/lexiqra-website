@@ -625,19 +625,17 @@ p {
   min-height: 690px;
   perspective: 1800px;
   transform-style: preserve-3d;
+  overflow: visible;
 }
 
-/* =====================================================
-   GLOBE 3D
-   ===================================================== */
-
+/* Globe stays behind the laptop. Its detailed surface is rendered by script.js. */
 .globe-wrap {
   position: absolute;
   z-index: 2;
-  width: clamp(500px, 43vw, 660px);
-  height: clamp(500px, 43vw, 660px);
-  top: -72px;
-  right: -8px;
+  width: clamp(490px, 40vw, 620px);
+  height: clamp(490px, 40vw, 620px);
+  top: -28px;
+  right: 0;
   pointer-events: none;
 }
 
@@ -647,49 +645,49 @@ p {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 12px rgba(0,122,255,.28)) drop-shadow(0 0 42px rgba(0,104,255,.16));
+  filter: drop-shadow(0 0 12px rgba(0,122,255,.25)) drop-shadow(0 0 38px rgba(0,104,255,.13));
 }
 
 .globe-glow {
   position: absolute;
   z-index: 1;
-  width: 72%;
-  height: 72%;
-  left: 14%;
-  top: 14%;
+  width: 74%;
+  height: 74%;
+  left: 13%;
+  top: 13%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(20,127,255,.18) 0%, rgba(4,70,145,.08) 45%, transparent 73%);
-  box-shadow: 0 0 105px rgba(0,116,255,.18);
+  background: radial-gradient(circle, rgba(20,127,255,.15) 0%, rgba(4,70,145,.07) 48%, transparent 74%);
+  box-shadow: 0 0 90px rgba(0,116,255,.15);
   pointer-events: none;
   animation: lexGlobeGlow 4s ease-in-out infinite;
 }
 
 /* =====================================================
-   LAPTOP - LEFT TURNED 3/4 VIEW
+   LAPTOP - COMPLETE LEFT-TURNED 3/4 VIEW
    ===================================================== */
 
 .lex-laptop {
   position: absolute;
-  z-index: 8;
-  width: clamp(570px, 48vw, 710px);
-  right: -5px;
-  top: 285px;
-  transform: perspective(1600px) rotateX(1deg) rotateY(9deg) rotateZ(-1deg);
-  transform-origin: 56% 48%;
+  z-index: 10;
+  width: clamp(520px, 43vw, 650px);
+  right: 4px;
+  top: 300px;
+  transform: perspective(1800px) rotateX(0deg) rotateY(10deg) rotateZ(-.8deg);
+  transform-origin: 54% 46%;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 35px 38px rgba(0,0,0,.46));
+  filter: drop-shadow(0 32px 34px rgba(0,0,0,.43));
 }
 
 .laptop-screen-shell {
   position: relative;
   z-index: 8;
-  width: 88%;
+  width: 84%;
   margin: 0 auto;
-  padding: 9px 9px 14px;
-  background: linear-gradient(145deg,#333b45 0%,#111820 38%,#05090e 100%);
-  border: 1px solid rgba(210,220,230,.28);
-  border-radius: 17px 17px 8px 8px;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 0 0 1px rgba(230,180,69,.18), 0 18px 35px rgba(0,0,0,.34);
+  padding: 8px 8px 12px;
+  background: linear-gradient(145deg,#707780 0%,#252c34 5%,#0b1016 15%,#05090e 88%,#626a73 100%);
+  border: 1px solid rgba(220,226,232,.30);
+  border-radius: 15px 15px 7px 7px;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.20), 0 0 0 1px rgba(0,0,0,.55), 0 16px 30px rgba(0,0,0,.30);
   transform-origin: bottom center;
 }
 
@@ -702,8 +700,8 @@ p {
   left: 50%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: #07101a;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+  background: #05080b;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.07);
 }
 
 .lex-screen {
@@ -714,83 +712,126 @@ p {
   color: #fff;
   background: radial-gradient(circle at 82% 45%,rgba(17,96,184,.34),transparent 37%),linear-gradient(135deg,#001223,#001c38);
   border: 1px solid rgba(255,255,255,.05);
-  border-radius: 8px 8px 3px 3px;
-  box-shadow: inset 0 0 45px rgba(0,0,0,.18);
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: inset 0 0 42px rgba(0,0,0,.18);
 }
 
 .screen-nav {
   position: relative;
   z-index: 5;
-  min-height: 58px;
-  padding: 0 clamp(16px,2vw,28px);
+  min-height: 52px;
+  padding: 0 clamp(14px,1.8vw,24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-.screen-brand { display:flex; align-items:center; gap:11px; }
-.screen-lq { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; color:var(--live-gold); border:1.5px solid var(--live-gold); font-size:.68rem; font-weight:800; transform:rotate(45deg); }
+.screen-brand { display:flex; align-items:center; gap:9px; }
+.screen-lq { width:32px; height:32px; flex:0 0 32px; display:grid; place-items:center; color:var(--live-gold); border:1.3px solid var(--live-gold); font-size:.60rem; font-weight:800; transform:rotate(45deg); }
 .screen-lq > span { transform:rotate(-45deg); display:block; }
 .screen-brand > div { line-height:1; }
-.screen-brand strong { display:block; color:#fff; font-size:.82rem; letter-spacing:.22em; }
-.screen-brand small { display:block; margin-top:5px; color:var(--live-gold); font-size:.32rem; letter-spacing:.22em; white-space:nowrap; }
-.screen-links { display:flex; align-items:center; gap:clamp(9px,1.2vw,18px); color:#e9edf4; font-size:.55rem; white-space:nowrap; }
+.screen-brand strong { display:block; color:#fff; font-size:.72rem; letter-spacing:.21em; }
+.screen-brand small { display:block; margin-top:4px; color:var(--live-gold); font-size:.28rem; letter-spacing:.20em; white-space:nowrap; }
+.screen-links { display:flex; align-items:center; gap:clamp(8px,1vw,14px); color:#e9edf4; font-size:.48rem; white-space:nowrap; }
 
-.screen-content { position:relative; z-index:2; min-height:220px; display:grid; grid-template-columns:55% 45%; overflow:hidden; }
-.screen-copy { position:relative; z-index:5; padding:clamp(25px,2.7vw,38px) 0 0 clamp(23px,2.7vw,38px); }
-.screen-copy h2 { margin:0; max-width:350px; color:#fff; font-size:clamp(1.35rem,2vw,1.9rem); line-height:1.05; letter-spacing:-.035em; font-style:italic; font-weight:600; }
+.screen-content { position:relative; z-index:2; min-height:190px; display:grid; grid-template-columns:56% 44%; overflow:hidden; }
+.screen-copy { position:relative; z-index:5; padding:24px 0 0 28px; }
+.screen-copy h2 { margin:0; max-width:310px; color:#fff; font-size:clamp(1.2rem,1.7vw,1.65rem); line-height:1.05; letter-spacing:-.035em; font-style:italic; font-weight:600; }
 .screen-copy h2 strong { display:inline; color:var(--live-gold); font-weight:700; }
-.screen-copy p { max-width:300px; margin:15px 0 17px; color:#d9e0e9; font-size:.64rem; line-height:1.5; }
-.screen-copy a { display:inline-block; padding:7px 14px; color:#07172a; background:linear-gradient(135deg,#f3cb69,#d69c2a); border-radius:5px; font-size:.58rem; font-weight:800; box-shadow:0 5px 16px rgba(224,167,49,.17); }
+.screen-copy p { max-width:270px; margin:13px 0 14px; color:#d9e0e9; font-size:.56rem; line-height:1.5; }
+.screen-copy a { display:inline-block; padding:6px 12px; color:#07172a; background:linear-gradient(135deg,#f3cb69,#d69c2a); border-radius:5px; font-size:.51rem; font-weight:800; box-shadow:0 5px 16px rgba(224,167,49,.17); }
 
-.screen-earth { position:absolute; z-index:1; width:clamp(195px,18vw,275px); height:clamp(195px,18vw,275px); right:-28px; top:4px; border-radius:50%; opacity:.95; background:radial-gradient(circle at 35% 28%,#2199e8 0%,#0c6bb8 18%,#074b8d 35%,#02315f 53%,#00152c 75%); box-shadow:inset -35px -25px 55px rgba(0,0,0,.55),inset 18px 12px 25px rgba(75,173,255,.14),0 0 35px rgba(0,122,255,.25); }
-.screen-earth::before { content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(236,182,67,.55); transform:rotate(33deg); }
-.screen-earth::after { content:""; position:absolute; inset:22% -7%; border-radius:50%; border:1px solid rgba(236,182,67,.34); transform:rotate(-25deg); }
-.screen-earth-lines { position:absolute; inset:17%; border:1px dotted rgba(255,213,112,.38); border-radius:50%; transform:rotate(70deg); }
+.screen-earth { position:absolute; z-index:1; width:clamp(180px,16vw,235px); height:clamp(180px,16vw,235px); right:-25px; top:5px; border-radius:50%; opacity:.95; background:radial-gradient(circle at 35% 28%,#2199e8 0%,#0c6bb8 18%,#074b8d 35%,#02315f 53%,#00152c 75%); box-shadow:inset -35px -25px 55px rgba(0,0,0,.55),inset 18px 12px 25px rgba(75,173,255,.14),0 0 35px rgba(0,122,255,.25); }
+.screen-earth::before { content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(236,182,67,.50); transform:rotate(33deg); }
+.screen-earth::after { content:""; position:absolute; inset:22% -7%; border-radius:50%; border:1px solid rgba(236,182,67,.30); transform:rotate(-25deg); }
+.screen-earth-lines { position:absolute; inset:17%; border:1px dotted rgba(255,213,112,.34); border-radius:50%; transform:rotate(70deg); }
 
-.screen-features { position:absolute; z-index:6; left:0; right:0; bottom:0; height:74px; display:grid; grid-template-columns:repeat(3,1fr); background:linear-gradient(180deg,rgba(0,15,30,.45),rgba(0,11,23,.88)); border-top:1px solid rgba(255,255,255,.06); }
-.screen-features div { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-size:.52rem; line-height:1.22; text-align:center; }
-.screen-features span { display:block; margin-bottom:3px; color:var(--live-gold); font-size:1.12rem; }
+.screen-features { position:absolute; z-index:6; left:0; right:0; bottom:0; height:64px; display:grid; grid-template-columns:repeat(3,1fr); background:linear-gradient(180deg,rgba(0,15,30,.45),rgba(0,11,23,.90)); border-top:1px solid rgba(255,255,255,.06); }
+.screen-features div { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-size:.46rem; line-height:1.2; text-align:center; }
+.screen-features span { display:block; margin-bottom:2px; color:var(--live-gold); font-size:.95rem; }
 
-/* hinge */
-.laptop-hinge { position:relative; z-index:9; width:72%; height:9px; margin:-2px auto -1px; border-radius:0 0 10px 10px; background:linear-gradient(90deg,#111820,#7c858e 18%,#303943 50%,#7b858e 82%,#111820); box-shadow:0 2px 5px rgba(0,0,0,.45); }
+.laptop-hinge {
+  position: relative;
+  z-index: 9;
+  width: 68%;
+  height: 8px;
+  margin: -1px auto 0;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg,#111820,#7c858e 18%,#303943 50%,#7b858e 82%,#111820);
+  box-shadow: 0 2px 4px rgba(0,0,0,.45);
+}
 
-/* keyboard deck */
+/* The deck is deliberately shallower than before: it stays fully visible. */
 .laptop-deck {
   position: relative;
   z-index: 7;
-  width: 104%;
-  height: 190px;
-  left: -2%;
-  margin-top: -2px;
+  width: 112%;
+  height: 155px;
+  left: -6%;
+  margin-top: 0;
   transform-origin: top center;
-  transform: perspective(900px) rotateX(62deg);
-  background: linear-gradient(165deg,#d5d9dd 0%,#9aa1a8 18%,#5f6871 47%,#303840 76%,#1a2027 100%);
+  transform: perspective(1050px) rotateX(52deg) translateY(-2px);
+  background: linear-gradient(165deg,#d9dde1 0%,#aeb4ba 16%,#7b838b 38%,#535c65 62%,#303840 83%,#1b2229 100%);
   clip-path: polygon(7% 0,93% 0,100% 100%,0 100%);
-  border-radius: 3px 3px 13px 13px;
-  box-shadow: inset 0 2px 1px rgba(255,255,255,.35), inset 0 -8px 18px rgba(0,0,0,.28), 0 22px 30px rgba(0,0,0,.35);
+  border-radius: 3px 3px 11px 11px;
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.40), inset 0 -8px 18px rgba(0,0,0,.20), 0 18px 24px rgba(0,0,0,.30);
 }
 
-.keyboard { position:absolute; left:11%; right:11%; top:19px; height:92px; display:grid; gap:5px; transform:perspective(600px) rotateX(-4deg); }
-.keyboard-row { display:flex; justify-content:center; gap:5px; }
-.keyboard-row i { display:block; flex:1 1 0; height:14px; max-width:31px; border-radius:2px; background:linear-gradient(#20262d,#090d12); border:1px solid rgba(255,255,255,.08); box-shadow:inset 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4); }
-.keyboard-row i.key-wide { flex:1.45 1 0; max-width:45px; }
-.keyboard-row i.key-shift { flex:1.8 1 0; max-width:58px; }
-.keyboard-row i.spacebar { flex:5 1 0; max-width:190px; }
+.keyboard {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 14px;
+  height: 76px;
+  display: grid;
+  gap: 4px;
+}
 
-.trackpad { position:absolute; width:31%; height:54px; left:50%; bottom:16px; transform:translateX(-50%); border:1px solid rgba(40,48,56,.48); border-radius:5px; background:linear-gradient(145deg,rgba(225,229,232,.20),rgba(65,74,83,.10)); box-shadow:inset 0 1px 2px rgba(255,255,255,.13); }
+.keyboard-row { display:flex; justify-content:center; gap:4px; }
+.keyboard-row i { display:block; flex:1 1 0; height:12px; max-width:29px; border-radius:2px; background:linear-gradient(#252b32,#090d12); border:1px solid rgba(255,255,255,.09); box-shadow:inset 0 1px rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.38); }
+.keyboard-row i::after { content:""; display:block; width:22%; height:1px; margin:4px auto 0; background:rgba(225,230,235,.18); }
+.keyboard-row i.key-wide { flex:1.45 1 0; max-width:43px; }
+.keyboard-row i.key-shift { flex:1.8 1 0; max-width:55px; }
+.keyboard-row i.spacebar { flex:5 1 0; max-width:170px; }
 
-.laptop-front { position:relative; z-index:10; width:106%; height:20px; left:-3%; margin-top:-66px; transform:translateZ(2px); background:linear-gradient(to bottom,#78818a 0%,#3c444d 28%,#161c22 70%,#080c11 100%); clip-path:polygon(0 0,100% 0,96% 100%,4% 100%); border-radius:0 0 16px 16px; box-shadow:0 15px 25px rgba(0,0,0,.42); }
-.front-notch { position:absolute; width:18%; height:4px; left:50%; top:1px; transform:translateX(-50%); border-radius:0 0 8px 8px; background:#1b2229; }
+.trackpad {
+  position: absolute;
+  z-index: 5;
+  width: 31%;
+  height: 43px;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(40,48,56,.43);
+  border-radius: 5px;
+  background: linear-gradient(145deg,rgba(230,234,237,.22),rgba(75,84,93,.10));
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.16);
+}
 
-/* gold trails */
-.visual-light-trail { position:absolute; z-index:1; pointer-events:none; border-radius:50%; border-bottom:2px solid rgba(237,181,61,.62); filter:drop-shadow(0 5px 7px rgba(237,181,61,.28)); }
-.trail-one { width:780px; height:190px; right:-135px; bottom:5px; transform:rotate(-8deg); }
-.trail-two { width:620px; height:145px; right:-55px; bottom:40px; border-bottom-color:rgba(237,181,61,.25); transform:rotate(-5deg); }
+.laptop-front {
+  position: relative;
+  z-index: 10;
+  width: 113%;
+  height: 17px;
+  left: -6.5%;
+  margin-top: -34px;
+  transform: translateZ(2px);
+  background: linear-gradient(to bottom,#8b939b 0%,#555e67 28%,#262d34 68%,#10151a 100%);
+  clip-path: polygon(1% 0,99% 0,96% 100%,4% 100%);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 13px 22px rgba(0,0,0,.40);
+}
 
-.live-visual::after { content:""; position:absolute; z-index:0; width:640px; height:105px; right:-55px; bottom:25px; border-radius:50%; background:radial-gradient(ellipse,rgba(224,165,43,.12),transparent 68%); filter:blur(12px); pointer-events:none; }
+.front-notch { position:absolute; width:17%; height:4px; left:50%; top:1px; transform:translateX(-50%); border-radius:0 0 8px 8px; background:#242b31; }
+
+/* Gold floor trails */
+.visual-light-trail { position:absolute; z-index:1; pointer-events:none; border-radius:50%; border-bottom:2px solid rgba(237,181,61,.55); filter:drop-shadow(0 5px 7px rgba(237,181,61,.25)); }
+.trail-one { width:700px; height:165px; right:-95px; bottom:30px; transform:rotate(-8deg); }
+.trail-two { width:540px; height:120px; right:-10px; bottom:54px; border-bottom-color:rgba(237,181,61,.23); transform:rotate(-5deg); }
+
+.live-visual::after { content:""; position:absolute; z-index:0; width:570px; height:90px; right:-20px; bottom:42px; border-radius:50%; background:radial-gradient(ellipse,rgba(224,165,43,.10),transparent 68%); filter:blur(12px); pointer-events:none; }
 
 /* =====================================================
    BOTTOM TECHNOLOGY STRIP
@@ -1696,28 +1737,16 @@ footer a:hover {
   }
 
   .globe-wrap {
-    width:
-      540px;
-
-    height:
-      540px;
-
-    right:
-      -20px;
-
-    top:
-      -30px;
+    width: 515px;
+    height: 515px;
+    right: -5px;
+    top: -10px;
   }
 
   .lex-laptop {
-    width:
-      630px;
-
-    right:
-      -35px;
-
-    top:
-      275px;
+    width: 570px;
+    right: -12px;
+    top: 300px;
   }
 
 }
@@ -1767,20 +1796,11 @@ footer a:hover {
   }
 
   .globe-wrap {
-    width:
-      560px;
-
-    height:
-      560px;
-
-    top:
-      -20px;
-
-    right:
-      50%;
-
-    transform:
-      translateX(50%);
+    width: 520px;
+    height: 520px;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
   }
 
   .lex-laptop {
@@ -1790,17 +1810,9 @@ footer a:hover {
         90vw
       );
 
-    top:
-      285px;
-
-    right:
-      50%;
-
-    transform:
-      translateX(50%)
-      perspective(1500px)
-      rotateX(1deg)
-      rotateY(8deg);
+    top: 290px;
+    right: 50%;
+    transform: translateX(50%) perspective(1700px) rotateX(0deg) rotateY(9deg) rotateZ(-.8deg);
   }
 
   .live-tech {
@@ -2004,7 +2016,7 @@ footer a:hover {
 
   .live-visual {
     min-height:
-      500px;
+      535px;
 
     margin-top:
       25px;
@@ -2012,10 +2024,10 @@ footer a:hover {
 
   .globe-wrap {
     width:
-      370px;
+      350px;
 
     height:
-      370px;
+      350px;
 
     max-width:
       100vw;
@@ -2034,14 +2046,14 @@ footer a:hover {
     max-width:
       118vw;
 
-    top:
-      190px;
+    top: 205px;
 
     transform:
       translateX(50%)
       perspective(1500px)
-      rotateY(-2deg)
-      scale(.86);
+      rotateY(8deg)
+      rotateZ(-.8deg)
+      scale(.80);
   }
 
   .screen-links {
@@ -2095,7 +2107,7 @@ footer a:hover {
   }
 
 
-  .laptop-deck { height: 155px; }
+  .laptop-deck { height: 145px; }
 
   .keyboard { top: 15px; height: 76px; gap: 4px; }
 
@@ -2220,7 +2232,7 @@ footer a:hover {
 
   .live-visual {
     min-height:
-      430px;
+      455px;
   }
 
   .globe-wrap {
@@ -2235,14 +2247,14 @@ footer a:hover {
     width:
       430px;
 
-    top:
-      155px;
+    top: 175px;
 
     transform:
       translateX(50%)
       perspective(1500px)
-      rotateY(-2deg)
-      scale(.78);
+      rotateY(8deg)
+      rotateZ(-.8deg)
+      scale(.72);
   }
 
   .live-tech {
