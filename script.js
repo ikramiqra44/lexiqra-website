@@ -474,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (
       let i = 0;
-      i < region.amount;
+      i < region.amount * 1.8;
       i++
     ) {
 
@@ -519,10 +519,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const cityMaterial =
     new THREE.PointsMaterial({
-      color: 0xa8ddff,
-      size: 0.011,
+      color: 0xd9f1ff,
+      size: 0.012,
       transparent: true,
-      opacity: 0.76,
+      opacity: 0.90,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true
@@ -546,7 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   for (
     let i = 0;
-    i < 260;
+    i < 480;
     i++
   ) {
 
@@ -597,10 +597,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const goldPointMaterial =
     new THREE.PointsMaterial({
-      color: 0xf4c45e,
-      size: 0.009,
+      color: 0xffcf5a,
+      size: 0.011,
       transparent: true,
-      opacity: 0.63,
+      opacity: 0.82,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true
@@ -1276,19 +1276,19 @@ document.addEventListener("DOMContentLoaded", () => {
          ------------------------------------- */
 
       cityMaterial.opacity =
-        0.70 +
+        0.88 +
         Math.sin(
           time * 0.0011
         ) *
-        0.06;
+        0.04;
 
 
       goldPointMaterial.opacity =
-        0.57 +
+        0.80 +
         Math.sin(
           time * 0.0015
         ) *
-        0.07;
+        0.08;
 
 
       /* -------------------------------------
