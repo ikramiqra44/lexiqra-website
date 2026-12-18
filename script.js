@@ -54,12 +54,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     ACCESSIBILITY
+     ACCESSIBILITY + DEVICE
      ===================================================== */
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
+  const isMobile = window.matchMedia(
+    "(max-width: 640px)"
+  ).matches;
+
+
+  /*
+     Desktop stays exactly as before.
+
+     Mobile gets denser visual effects because a smaller
+     portion of the globe is visible on narrow screens.
+  */
+
+  const cityDensityMultiplier =
+    isMobile ? 3.0 : 1.8;
+
+  const goldPointCount =
+    isMobile ? 800 : 480;
 
 
   /* =====================================================
@@ -364,9 +382,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
      WORLD / CONTINENT LIGHT DATA
-
-     These clusters make the illuminated surface feel
-     less random and much more like a populated Earth.
      ===================================================== */
 
   const regions = [
@@ -474,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (
       let i = 0;
-      i < region.amount * 1.8;
+      i < region.amount * cityDensityMultiplier;
       i++
     ) {
 
@@ -520,7 +535,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cityMaterial =
     new THREE.PointsMaterial({
       color: 0xd9f1ff,
-      size: 0.012,
+      size: isMobile ? 0.014 : 0.012,
       transparent: true,
       opacity: 0.90,
       blending: THREE.AdditiveBlending,
@@ -546,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   for (
     let i = 0;
-    i < 480;
+    i < goldPointCount;
     i++
   ) {
 
@@ -598,7 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const goldPointMaterial =
     new THREE.PointsMaterial({
       color: 0xffcf5a,
-      size: 0.011,
+      size: isMobile ? 0.014 : 0.011,
       transparent: true,
       opacity: 0.82,
       blending: THREE.AdditiveBlending,
@@ -690,7 +705,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const hubGeometry =
     new THREE.SphereGeometry(
-      0.014,
+      isMobile ? 0.018 : 0.014,
       10,
       10
     );
@@ -811,7 +826,7 @@ document.addEventListener("DOMContentLoaded", () => {
       new THREE.LineBasicMaterial({
         color: 0xe5ad42,
         transparent: true,
-        opacity: 0.25,
+        opacity: isMobile ? 0.42 : 0.25,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -833,7 +848,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sparkGeometry =
       new THREE.SphereGeometry(
-        0.016,
+        isMobile ? 0.020 : 0.016,
         8,
         8
       );
@@ -865,7 +880,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const haloGeometry =
       new THREE.SphereGeometry(
-        0.030,
+        isMobile ? 0.038 : 0.030,
         8,
         8
       );
@@ -875,7 +890,7 @@ document.addEventListener("DOMContentLoaded", () => {
       new THREE.MeshBasicMaterial({
         color: 0xf4bb48,
         transparent: true,
-        opacity: 0.13,
+        opacity: isMobile ? 0.20 : 0.13,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -909,7 +924,7 @@ document.addEventListener("DOMContentLoaded", () => {
      CURATED CONNECTIONS
      ===================================================== */
 
-  const connections = [
+  const desktopConnections = [
 
     [0, 2],
     [0, 3],
@@ -941,6 +956,74 @@ document.addEventListener("DOMContentLoaded", () => {
     [18, 19]
 
   ];
+
+
+  /*
+     Extra connections are created ONLY on mobile.
+     Desktop therefore keeps exactly the existing network.
+  */
+
+  const mobileExtraConnections = [
+
+    [0, 1],
+    [0, 4],
+    [0, 6],
+    [0, 7],
+    [0, 10],
+    [0, 11],
+    [0, 12],
+
+    [1, 2],
+    [1, 3],
+    [1, 5],
+
+    [2, 3],
+    [2, 5],
+    [2, 7],
+    [2, 8],
+
+    [3, 5],
+    [3, 6],
+    [3, 8],
+
+    [4, 5],
+    [4, 7],
+    [4, 13],
+
+    [5, 6],
+    [5, 8],
+    [5, 11],
+
+    [6, 7],
+    [6, 8],
+
+    [8, 10],
+    [8, 11],
+    [8, 13],
+
+    [9, 12],
+    [9, 13],
+
+    [10, 11],
+    [10, 12],
+
+    [11, 13],
+
+    [14, 18],
+    [15, 16],
+    [15, 17],
+    [16, 17],
+
+    [17, 18],
+    [18, 14]
+
+  ];
+
+
+  const connections =
+    isMobile
+      ? desktopConnections.concat(mobileExtraConnections)
+      : desktopConnections;
 
 
   connections.forEach(connection => {
@@ -1037,7 +1120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     0.48,
     0.20,
     0.15,
-    0.14
+    isMobile ? 0.20 : 0.14
   );
 
 
@@ -1047,7 +1130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     -0.58,
     0.75,
     -0.12,
-    0.10
+    isMobile ? 0.16 : 0.10
   );
 
 
@@ -1055,7 +1138,8 @@ document.addEventListener("DOMContentLoaded", () => {
      FLOATING SPACE PARTICLES
      ===================================================== */
 
-  const particleCount = 115;
+  const particleCount =
+    isMobile ? 190 : 115;
 
   const particlePositions =
     new Float32Array(
@@ -1109,9 +1193,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const particleMaterial =
     new THREE.PointsMaterial({
       color: 0xe5b24b,
-      size: 0.010,
+      size: isMobile ? 0.013 : 0.010,
       transparent: true,
-      opacity: 0.42,
+      opacity: isMobile ? 0.58 : 0.42,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
@@ -1273,6 +1357,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* -------------------------------------
          CITY LIGHT PULSE
+
+         Minimum opacity remains high so
+         points never disappear.
          ------------------------------------- */
 
       cityMaterial.opacity =
