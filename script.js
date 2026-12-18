@@ -654,7 +654,7 @@ const globalWhiteLights =
     globalLightMaterial
   );
 
-globe.add(globalWhiteLights);
+scene.add(globalWhiteLights);
 
   /* =====================================================
      SMALL GOLD SURFACE LIGHTS
