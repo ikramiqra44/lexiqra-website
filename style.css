@@ -615,19 +615,17 @@ p {
 
 
 /* =====================================================
-   RIGHT VISUAL
+   RIGHT VISUAL - PREMIUM 3D COMPOSITION
    ===================================================== */
 
 .live-visual {
   position: relative;
-
   z-index: 5;
-
   min-width: 0;
-
   min-height: 690px;
+  perspective: 1800px;
+  transform-style: preserve-3d;
 }
-
 
 /* =====================================================
    GLOBE 3D
@@ -635,613 +633,164 @@ p {
 
 .globe-wrap {
   position: absolute;
-
   z-index: 2;
-
-  width:
-    clamp(500px, 42vw, 650px);
-
-  height:
-    clamp(500px, 42vw, 650px);
-
-  top: -65px;
-  right: -10px;
-
+  width: clamp(500px, 43vw, 660px);
+  height: clamp(500px, 43vw, 660px);
+  top: -72px;
+  right: -8px;
   pointer-events: none;
 }
 
 #lexiqra-globe {
   position: relative;
-
   z-index: 3;
-
   display: block;
-
   width: 100%;
   height: 100%;
-
-  filter:
-    drop-shadow(
-      0 0 15px
-      rgba(0, 122, 255, .38)
-    )
-    drop-shadow(
-      0 0 35px
-      rgba(0, 104, 255, .17)
-    );
+  filter: drop-shadow(0 0 12px rgba(0,122,255,.28)) drop-shadow(0 0 42px rgba(0,104,255,.16));
 }
 
 .globe-glow {
   position: absolute;
-
   z-index: 1;
-
-  width: 70%;
-  height: 70%;
-
-  left: 15%;
-  top: 15%;
-
+  width: 72%;
+  height: 72%;
+  left: 14%;
+  top: 14%;
   border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(20, 127, 255, .19) 0%,
-      rgba(4, 70, 145, .09) 44%,
-      transparent 72%
-    );
-
-  box-shadow:
-    0 0 90px
-    rgba(0, 116, 255, .20);
-
+  background: radial-gradient(circle, rgba(20,127,255,.18) 0%, rgba(4,70,145,.08) 45%, transparent 73%);
+  box-shadow: 0 0 105px rgba(0,116,255,.18);
   pointer-events: none;
-
-  animation:
-    lexGlobeGlow
-    4s
-    ease-in-out
-    infinite;
+  animation: lexGlobeGlow 4s ease-in-out infinite;
 }
 
-
 /* =====================================================
-   LAPTOP
+   LAPTOP - LEFT TURNED 3/4 VIEW
    ===================================================== */
 
 .lex-laptop {
   position: absolute;
-
   z-index: 8;
-
-  width:
-    clamp(590px, 49vw, 760px);
-
-  right: -25px;
-  top: 275px;
-
-  transform:
-    perspective(1500px)
-    rotateX(1deg)
-    rotateY(-4deg)
-    rotateZ(-1deg);
-
-  transform-origin: center;
-
-  filter:
-    drop-shadow(
-      0 30px 35px
-      rgba(0, 0, 0, .40)
-    );
+  width: clamp(570px, 48vw, 710px);
+  right: -5px;
+  top: 285px;
+  transform: perspective(1600px) rotateX(1deg) rotateY(9deg) rotateZ(-1deg);
+  transform-origin: 56% 48%;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 35px 38px rgba(0,0,0,.46));
 }
 
+.laptop-screen-shell {
+  position: relative;
+  z-index: 8;
+  width: 88%;
+  margin: 0 auto;
+  padding: 9px 9px 14px;
+  background: linear-gradient(145deg,#333b45 0%,#111820 38%,#05090e 100%);
+  border: 1px solid rgba(210,220,230,.28);
+  border-radius: 17px 17px 8px 8px;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 0 0 1px rgba(230,180,69,.18), 0 18px 35px rgba(0,0,0,.34);
+  transform-origin: bottom center;
+}
 
-/* -------------------------------------
-   LAPTOP SCREEN
-   ------------------------------------- */
+.laptop-camera {
+  position: absolute;
+  z-index: 15;
+  width: 5px;
+  height: 5px;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #07101a;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+}
 
 .lex-screen {
   position: relative;
-
   width: 100%;
-
   aspect-ratio: 16 / 9;
-
   overflow: hidden;
-
-  color: #ffffff;
-
-  background:
-    radial-gradient(
-      circle at 82% 45%,
-      rgba(17, 96, 184, .34),
-      transparent 37%
-    ),
-    linear-gradient(
-      135deg,
-      #001223,
-      #001c38
-    );
-
-  border:
-    9px solid
-    #121a25;
-
-  border-bottom-width: 17px;
-
-  border-radius:
-    20px 20px 9px 9px;
-
-  box-shadow:
-    0 0 0 1px
-    rgba(230, 180, 69, .38),
-    0 25px 55px
-    rgba(0, 0, 0, .55);
+  color: #fff;
+  background: radial-gradient(circle at 82% 45%,rgba(17,96,184,.34),transparent 37%),linear-gradient(135deg,#001223,#001c38);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: inset 0 0 45px rgba(0,0,0,.18);
 }
-
-
-/* -------------------------------------
-   LAPTOP NAV
-   ------------------------------------- */
 
 .screen-nav {
   position: relative;
-
   z-index: 5;
-
-  min-height: 62px;
-
-  padding:
-    0
-    clamp(18px, 2.2vw, 30px);
-
+  min-height: 58px;
+  padding: 0 clamp(16px,2vw,28px);
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
-  gap: 20px;
-
-  border-bottom:
-    1px solid
-    rgba(255, 255, 255, .08);
+  gap: 18px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-.screen-brand {
-  display: flex;
+.screen-brand { display:flex; align-items:center; gap:11px; }
+.screen-lq { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; color:var(--live-gold); border:1.5px solid var(--live-gold); font-size:.68rem; font-weight:800; transform:rotate(45deg); }
+.screen-lq > span { transform:rotate(-45deg); display:block; }
+.screen-brand > div { line-height:1; }
+.screen-brand strong { display:block; color:#fff; font-size:.82rem; letter-spacing:.22em; }
+.screen-brand small { display:block; margin-top:5px; color:var(--live-gold); font-size:.32rem; letter-spacing:.22em; white-space:nowrap; }
+.screen-links { display:flex; align-items:center; gap:clamp(9px,1.2vw,18px); color:#e9edf4; font-size:.55rem; white-space:nowrap; }
 
-  align-items: center;
+.screen-content { position:relative; z-index:2; min-height:220px; display:grid; grid-template-columns:55% 45%; overflow:hidden; }
+.screen-copy { position:relative; z-index:5; padding:clamp(25px,2.7vw,38px) 0 0 clamp(23px,2.7vw,38px); }
+.screen-copy h2 { margin:0; max-width:350px; color:#fff; font-size:clamp(1.35rem,2vw,1.9rem); line-height:1.05; letter-spacing:-.035em; font-style:italic; font-weight:600; }
+.screen-copy h2 strong { display:inline; color:var(--live-gold); font-weight:700; }
+.screen-copy p { max-width:300px; margin:15px 0 17px; color:#d9e0e9; font-size:.64rem; line-height:1.5; }
+.screen-copy a { display:inline-block; padding:7px 14px; color:#07172a; background:linear-gradient(135deg,#f3cb69,#d69c2a); border-radius:5px; font-size:.58rem; font-weight:800; box-shadow:0 5px 16px rgba(224,167,49,.17); }
 
-  gap: 12px;
-}
+.screen-earth { position:absolute; z-index:1; width:clamp(195px,18vw,275px); height:clamp(195px,18vw,275px); right:-28px; top:4px; border-radius:50%; opacity:.95; background:radial-gradient(circle at 35% 28%,#2199e8 0%,#0c6bb8 18%,#074b8d 35%,#02315f 53%,#00152c 75%); box-shadow:inset -35px -25px 55px rgba(0,0,0,.55),inset 18px 12px 25px rgba(75,173,255,.14),0 0 35px rgba(0,122,255,.25); }
+.screen-earth::before { content:""; position:absolute; inset:8%; border-radius:50%; border:1px solid rgba(236,182,67,.55); transform:rotate(33deg); }
+.screen-earth::after { content:""; position:absolute; inset:22% -7%; border-radius:50%; border:1px solid rgba(236,182,67,.34); transform:rotate(-25deg); }
+.screen-earth-lines { position:absolute; inset:17%; border:1px dotted rgba(255,213,112,.38); border-radius:50%; transform:rotate(70deg); }
 
-.screen-lq {
-  width: 39px;
-  height: 39px;
+.screen-features { position:absolute; z-index:6; left:0; right:0; bottom:0; height:74px; display:grid; grid-template-columns:repeat(3,1fr); background:linear-gradient(180deg,rgba(0,15,30,.45),rgba(0,11,23,.88)); border-top:1px solid rgba(255,255,255,.06); }
+.screen-features div { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-size:.52rem; line-height:1.22; text-align:center; }
+.screen-features span { display:block; margin-bottom:3px; color:var(--live-gold); font-size:1.12rem; }
 
-  flex: 0 0 39px;
+/* hinge */
+.laptop-hinge { position:relative; z-index:9; width:72%; height:9px; margin:-2px auto -1px; border-radius:0 0 10px 10px; background:linear-gradient(90deg,#111820,#7c858e 18%,#303943 50%,#7b858e 82%,#111820); box-shadow:0 2px 5px rgba(0,0,0,.45); }
 
-  display: grid;
-
-  place-items: center;
-
-  color: var(--live-gold);
-
-  border:
-    1.5px solid
-    var(--live-gold);
-
-  font-size: .72rem;
-
-  font-weight: 800;
-
-  transform:
-    rotate(45deg);
-}
-
-.screen-brand > div {
-  line-height: 1;
-}
-
-.screen-brand strong {
-  display: block;
-
-  color: #ffffff;
-
-  font-size: .88rem;
-
-  letter-spacing: .25em;
-}
-
-.screen-brand small {
-  display: block;
-
-  margin-top: 6px;
-
-  color: var(--live-gold);
-
-  font-size: .34rem;
-
-  letter-spacing: .25em;
-
-  white-space: nowrap;
-}
-
-.screen-links {
-  display: flex;
-
-  align-items: center;
-
-  gap:
-    clamp(10px, 1.4vw, 21px);
-
-  color: #e9edf4;
-
-  font-size: .58rem;
-
-  white-space: nowrap;
-}
-
-
-/* -------------------------------------
-   LAPTOP CONTENT
-   ------------------------------------- */
-
-.screen-content {
+/* keyboard deck */
+.laptop-deck {
   position: relative;
-
-  z-index: 2;
-
-  min-height: 230px;
-
-  display: grid;
-
-  grid-template-columns:
-    55%
-    45%;
-
-  overflow: hidden;
-}
-
-.screen-copy {
-  position: relative;
-
-  z-index: 5;
-
-  padding:
-    clamp(28px, 3vw, 43px)
-    0
-    0
-    clamp(25px, 3vw, 43px);
-}
-
-.screen-copy h2 {
-  margin: 0;
-
-  max-width: 380px;
-
-  color: #ffffff;
-
-  font-size:
-    clamp(1.55rem, 2.25vw, 2.15rem);
-
-  line-height: 1.04;
-
-  letter-spacing: -.035em;
-
-  font-style: italic;
-
-  font-weight: 600;
-}
-
-.screen-copy h2 strong {
-  display: inline;
-
-  color: var(--live-gold);
-
-  font-weight: 700;
-}
-
-.screen-copy p {
-  max-width: 330px;
-
-  margin:
-    17px 0
-    18px;
-
-  color: #d9e0e9;
-
-  font-size: .69rem;
-
-  line-height: 1.5;
-}
-
-.screen-copy a {
-  display: inline-block;
-
-  padding:
-    8px
-    16px;
-
-  color: #07172a;
-
-  background:
-    linear-gradient(
-      135deg,
-      #f3cb69,
-      #d69c2a
-    );
-
-  border-radius: 5px;
-
-  font-size: .62rem;
-
-  font-weight: 800;
-
-  box-shadow:
-    0 5px 16px
-    rgba(224, 167, 49, .17);
-}
-
-
-/* -------------------------------------
-   SMALL EARTH IN LAPTOP
-   ------------------------------------- */
-
-.screen-earth {
-  position: absolute;
-
-  z-index: 1;
-
-  width:
-    clamp(210px, 20vw, 310px);
-
-  height:
-    clamp(210px, 20vw, 310px);
-
-  right: -35px;
-  top: 5px;
-
-  border-radius: 50%;
-
-  opacity: .95;
-
-  background:
-    radial-gradient(
-      circle at 35% 28%,
-      #2199e8 0%,
-      #0c6bb8 18%,
-      #074b8d 35%,
-      #02315f 53%,
-      #00152c 75%
-    );
-
-  box-shadow:
-    inset -35px -25px 55px
-    rgba(0, 0, 0, .55),
-
-    inset 18px 12px 25px
-    rgba(75, 173, 255, .14),
-
-    0 0 35px
-    rgba(0, 122, 255, .25);
-}
-
-.screen-earth::before {
-  content: "";
-
-  position: absolute;
-
-  inset: 8%;
-
-  border-radius: 50%;
-
-  border:
-    1px solid
-    rgba(236, 182, 67, .58);
-
-  transform:
-    rotate(33deg);
-}
-
-.screen-earth::after {
-  content: "";
-
-  position: absolute;
-
-  inset:
-    22%
-    -7%;
-
-  border-radius: 50%;
-
-  border:
-    1px solid
-    rgba(236, 182, 67, .38);
-
-  transform:
-    rotate(-25deg);
-}
-
-
-/* -------------------------------------
-   LAPTOP FEATURES
-   ------------------------------------- */
-
-.screen-features {
-  position: absolute;
-
-  z-index: 6;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  height: 82px;
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, 1fr);
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 15, 30, .45),
-      rgba(0, 11, 23, .85)
-    );
-
-  border-top:
-    1px solid
-    rgba(255, 255, 255, .06);
-}
-
-.screen-features div {
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
-  color: #ffffff;
-
-  font-size: .56rem;
-
-  line-height: 1.25;
-
-  text-align: center;
-}
-
-.screen-features span {
-  display: block;
-
-  margin-bottom: 4px;
-
-  color: var(--live-gold);
-
-  font-size: 1.25rem;
-}
-
-
-/* -------------------------------------
-   LAPTOP BASE
-   ------------------------------------- */
-
-.laptop-base {
-  position: relative;
-
   z-index: 7;
-
-  width: 112%;
-  height: 54px;
-
-  left: -6%;
-
-  margin-top: -1px;
-
-  background:
-    linear-gradient(
-      to bottom,
-      #9ca5af 0%,
-      #59626d 14%,
-      #29313b 40%,
-      #11171e 78%,
-      #070b10 100%
-    );
-
-  clip-path:
-    polygon(
-      4% 0,
-      96% 0,
-      100% 72%,
-      82% 100%,
-      18% 100%,
-      0 72%
-    );
-
-  box-shadow:
-    0 25px 35px
-    rgba(0, 0, 0, .48);
-}
-
-.laptop-base::before {
-  content: "";
-
-  position: absolute;
-
-  width: 21%;
-  height: 5px;
-
-  left: 50%;
-  top: 3px;
-
-  transform:
-    translateX(-50%);
-
-  border-radius:
-    0 0 10px 10px;
-
-  background:
-    #1b2129;
-}
-
-.laptop-base::after {
-  content: "";
-
-  position: absolute;
-
-  left: 13%;
-  right: 13%;
-
-  bottom: 7px;
-
-  height: 1px;
-
-  background:
-    rgba(255, 255, 255, .12);
-}
-
-
-/* -------------------------------------
-   GOLD LIGHT UNDER LAPTOP
-   ------------------------------------- */
-
-.live-visual::after {
-  content: "";
-
-  position: absolute;
-
-  z-index: 1;
-
-  width: 780px;
+  width: 104%;
   height: 190px;
-
-  right: -135px;
-  bottom: 5px;
-
-  border-radius: 50%;
-
-  border-bottom:
-    3px solid
-    rgba(237, 181, 61, .66);
-
-  box-shadow:
-    0 10px 16px
-    rgba(237, 181, 61, .23),
-
-    0 25px 35px
-    rgba(237, 181, 61, .12);
-
-  transform:
-    rotate(-8deg);
-
-  pointer-events: none;
+  left: -2%;
+  margin-top: -2px;
+  transform-origin: top center;
+  transform: perspective(900px) rotateX(62deg);
+  background: linear-gradient(165deg,#d5d9dd 0%,#9aa1a8 18%,#5f6871 47%,#303840 76%,#1a2027 100%);
+  clip-path: polygon(7% 0,93% 0,100% 100%,0 100%);
+  border-radius: 3px 3px 13px 13px;
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.35), inset 0 -8px 18px rgba(0,0,0,.28), 0 22px 30px rgba(0,0,0,.35);
 }
 
+.keyboard { position:absolute; left:11%; right:11%; top:19px; height:92px; display:grid; gap:5px; transform:perspective(600px) rotateX(-4deg); }
+.keyboard-row { display:flex; justify-content:center; gap:5px; }
+.keyboard-row i { display:block; flex:1 1 0; height:14px; max-width:31px; border-radius:2px; background:linear-gradient(#20262d,#090d12); border:1px solid rgba(255,255,255,.08); box-shadow:inset 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4); }
+.keyboard-row i.key-wide { flex:1.45 1 0; max-width:45px; }
+.keyboard-row i.key-shift { flex:1.8 1 0; max-width:58px; }
+.keyboard-row i.spacebar { flex:5 1 0; max-width:190px; }
+
+.trackpad { position:absolute; width:31%; height:54px; left:50%; bottom:16px; transform:translateX(-50%); border:1px solid rgba(40,48,56,.48); border-radius:5px; background:linear-gradient(145deg,rgba(225,229,232,.20),rgba(65,74,83,.10)); box-shadow:inset 0 1px 2px rgba(255,255,255,.13); }
+
+.laptop-front { position:relative; z-index:10; width:106%; height:20px; left:-3%; margin-top:-66px; transform:translateZ(2px); background:linear-gradient(to bottom,#78818a 0%,#3c444d 28%,#161c22 70%,#080c11 100%); clip-path:polygon(0 0,100% 0,96% 100%,4% 100%); border-radius:0 0 16px 16px; box-shadow:0 15px 25px rgba(0,0,0,.42); }
+.front-notch { position:absolute; width:18%; height:4px; left:50%; top:1px; transform:translateX(-50%); border-radius:0 0 8px 8px; background:#1b2229; }
+
+/* gold trails */
+.visual-light-trail { position:absolute; z-index:1; pointer-events:none; border-radius:50%; border-bottom:2px solid rgba(237,181,61,.62); filter:drop-shadow(0 5px 7px rgba(237,181,61,.28)); }
+.trail-one { width:780px; height:190px; right:-135px; bottom:5px; transform:rotate(-8deg); }
+.trail-two { width:620px; height:145px; right:-55px; bottom:40px; border-bottom-color:rgba(237,181,61,.25); transform:rotate(-5deg); }
+
+.live-visual::after { content:""; position:absolute; z-index:0; width:640px; height:105px; right:-55px; bottom:25px; border-radius:50%; background:radial-gradient(ellipse,rgba(224,165,43,.12),transparent 68%); filter:blur(12px); pointer-events:none; }
 
 /* =====================================================
    BOTTOM TECHNOLOGY STRIP
@@ -2251,7 +1800,7 @@ footer a:hover {
       translateX(50%)
       perspective(1500px)
       rotateX(1deg)
-      rotateY(-3deg);
+      rotateY(8deg);
   }
 
   .live-tech {
@@ -2545,6 +2094,16 @@ footer a:hover {
       .12em;
   }
 
+
+  .laptop-deck { height: 155px; }
+
+  .keyboard { top: 15px; height: 76px; gap: 4px; }
+
+  .keyboard-row { gap: 4px; }
+
+  .keyboard-row i { height: 11px; }
+
+  .trackpad { height: 42px; bottom: 13px; }
 
   /* ORIGINAL WEBSITE */
 
