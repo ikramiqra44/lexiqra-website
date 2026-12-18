@@ -595,6 +595,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
   globe.add(cityLights);
 
+   /* =====================================================
+   PERMANENT GLOBAL WHITE LIGHTS
+   ===================================================== */
+
+const globalLightPositions = [];
+
+const globalLightCount =
+  isMobile ? 1800 : 1200;
+
+for (
+  let i = 0;
+  i < globalLightCount;
+  i++
+) {
+
+  const point =
+    randomPointOnSphere(
+      1.468 +
+      Math.random() * 0.006
+    );
+
+  globalLightPositions.push(
+    point.x,
+    point.y,
+    point.z
+  );
+}
+
+
+const globalLightGeometry =
+  new THREE.BufferGeometry();
+
+globalLightGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(
+    globalLightPositions,
+    3
+  )
+);
+
+
+const globalLightMaterial =
+  new THREE.PointsMaterial({
+    color: 0xeaf7ff,
+    size: isMobile ? 0.013 : 0.010,
+    transparent: true,
+    opacity: 0.82,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    sizeAttenuation: true
+  });
+
+
+const globalWhiteLights =
+  new THREE.Points(
+    globalLightGeometry,
+    globalLightMaterial
+  );
+
+globe.add(globalWhiteLights);
 
   /* =====================================================
      SMALL GOLD SURFACE LIGHTS
