@@ -599,27 +599,53 @@ document.addEventListener("DOMContentLoaded", () => {
    PERMANENT GLOBAL WHITE LIGHTS
    ===================================================== */
 
+/* =====================================================
+   PERMANENT FRONT WHITE LIGHTS
+   Always visible - do not rotate behind globe
+   ===================================================== */
+
 const globalLightPositions = [];
 
 const globalLightCount =
-  isMobile ? 1800 : 1200;
+  isMobile ? 1400 : 900;
 
-for (
-  let i = 0;
-  i < globalLightCount;
-  i++
-) {
+for (let i = 0; i < globalLightCount; i++) {
 
-  const point =
-    randomPointOnSphere(
-      1.468 +
-      Math.random() * 0.006
+  /* Random position across visible circular face */
+
+  const angle =
+    Math.random() * Math.PI * 2;
+
+  const radius =
+    Math.sqrt(Math.random()) * 1.38;
+
+  const x =
+    Math.cos(angle) * radius;
+
+  const y =
+    Math.sin(angle) * radius;
+
+  /*
+     Calculate front surface of sphere.
+
+     Camera is on positive Z, therefore Z must
+     stay on the visible/front hemisphere.
+  */
+
+  const z =
+    Math.sqrt(
+      Math.max(
+        0,
+        (1.47 * 1.47) -
+        (x * x) -
+        (y * y)
+      )
     );
 
   globalLightPositions.push(
-    point.x,
-    point.y,
-    point.z
+    x,
+    y,
+    z + 0.025
   );
 }
 
@@ -644,6 +670,7 @@ const globalLightMaterial =
     opacity: 0.82,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
+    depthTest: false,
     sizeAttenuation: true
   });
 
@@ -653,6 +680,7 @@ const globalWhiteLights =
     globalLightGeometry,
     globalLightMaterial
   );
+
 
 scene.add(globalWhiteLights);
 
