@@ -2446,23 +2446,21 @@ footer a:hover {
   pointer-events: none;
 }
 
-
 .hero-globe-background .globe-wrap {
   position: absolute;
 
   z-index: 1;
 
-  width: clamp(800px, 68vw, 1050px);
-  height: clamp(800px, 68vw, 1050px);
+  width: clamp(1100px, 92vw, 1450px);
+  height: clamp(1100px, 92vw, 1450px);
 
-  top: -180px;
-  right: -100px;
+  top: -330px;
+  right: -300px;
 
   transform: none;
 
   pointer-events: none;
 }
-
 
 .hero-globe-background #lexiqra-globe {
   position: relative;
