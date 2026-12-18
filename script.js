@@ -1405,21 +1405,15 @@ document.addEventListener("DOMContentLoaded", () => {
          points never disappear.
          ------------------------------------- */
 
-      cityMaterial.opacity =
-        0.88 +
-        Math.sin(
-          time * 0.0011
-        ) *
-        0.04;
 
+cityMaterial.opacity = 0.90;
 
-      goldPointMaterial.opacity =
-        0.80 +
-        Math.sin(
-          time * 0.0015
-        ) *
-        0.08;
-
+goldPointMaterial.opacity =
+  0.82 +
+  Math.sin(
+    time * 0.0015
+  ) *
+  0.04;
 
       /* -------------------------------------
          HUB PULSE
