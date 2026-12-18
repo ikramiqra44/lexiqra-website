@@ -2749,186 +2749,169 @@ footer a:hover {
 
 /* globe wrapper */
 
-.hero-globe-background .globe-wrap {
-  position: absolute !important;
+/* =====================================================
+   LEXIQRA COMBINED HERO
+   Original globe preserved + MP4 replaces laptop
+   ===================================================== */
 
-  z-index: 1 !important;
-
-  width: clamp(560px, 48vw, 760px) !important;
-  height: clamp(560px, 48vw, 760px) !important;
-
-  top: 50% !important;
-  right: -70px !important;
-
-  transform: translateY(-50%) !important;
-
-  pointer-events: none !important;
+.live-hero.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 
-/* THREE.JS CANVAS */
+/* =====================================================
+   GLOBE BACKGROUND
+   ORIGINAL SIZE AND POSITION PRESERVED
+   ===================================================== */
+
+.hero-globe-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-globe-background .globe-wrap {
+  position: absolute;
+
+  z-index: 2;
+
+  width: clamp(470px, 39vw, 600px);
+  height: clamp(470px, 39vw, 600px);
+
+  top: -25px;
+  right: 25px;
+
+  transform: none;
+
+  pointer-events: none;
+}
 
 .hero-globe-background #lexiqra-globe {
-  position: absolute !important;
+  position: relative;
 
-  inset: 0 !important;
+  z-index: 3;
 
-  z-index: 1 !important;
-
-  display: block !important;
+  display: block;
 
   width: 100% !important;
   height: 100% !important;
 
-  opacity: 0.72 !important;
+  opacity: 1;
 
-  pointer-events: none !important;
+  filter:
+    drop-shadow(0 0 14px rgba(0, 122, 255, 0.30))
+    drop-shadow(0 0 46px rgba(0, 104, 255, 0.15));
+
+  pointer-events: none;
 }
-
-
-/* GLOBE GLOW MUST STAY BEHIND CANVAS */
 
 .hero-globe-background .globe-glow {
-  position: absolute !important;
+  position: absolute;
 
-  z-index: 0 !important;
+  z-index: 1;
 
-  width: 72% !important;
-  height: 72% !important;
+  width: 74%;
+  height: 74%;
 
-  left: 14% !important;
-  top: 14% !important;
+  left: 13%;
+  top: 13%;
 
-  pointer-events: none !important;
-}
-
-
-/* -----------------------------------------------------
-   DARK HERO OVERLAY
-   STILL BELOW CONTENT
-   ----------------------------------------------------- */
-
-.live-hero.hero::before {
-  content: "" !important;
-
-  position: absolute !important;
-
-  inset: 0 !important;
-
-  z-index: 5 !important;
-
-  pointer-events: none !important;
+  border-radius: 50%;
 
   background:
-    linear-gradient(
-      90deg,
-      rgba(4, 20, 43, 0.96) 0%,
-      rgba(4, 20, 43, 0.87) 35%,
-      rgba(4, 20, 43, 0.42) 62%,
-      rgba(4, 20, 43, 0.08) 100%
-    ) !important;
+    radial-gradient(
+      circle,
+      rgba(20, 127, 255, 0.17) 0%,
+      rgba(4, 70, 145, 0.07) 48%,
+      transparent 73%
+    );
+
+  box-shadow:
+    0 0 105px rgba(0, 116, 255, 0.18);
+
+  pointer-events: none;
+
+  animation: lexGlobeGlow 4s ease-in-out infinite;
 }
 
 
-/* Disable any second pseudo-layer that could cover video */
-
-.live-hero.hero::after {
-  display: none !important;
-  content: none !important;
-}
-
-
-/* -----------------------------------------------------
-   ENTIRE CONTENT LAYER
-   ----------------------------------------------------- */
+/* =====================================================
+   HERO CONTENT
+   ===================================================== */
 
 .live-main-hero-inner {
-  position: relative !important;
+  position: relative;
 
-  z-index: 50 !important;
+  z-index: 10;
 
-  isolation: isolate !important;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(340px, 0.85fr);
+
+  align-items: center;
+
+  gap: clamp(50px, 6vw, 90px);
 }
-
-
-/* TEXT */
 
 .live-main-copy {
-  position: relative !important;
+  position: relative;
 
-  z-index: 51 !important;
+  z-index: 20;
+
+  max-width: 720px;
 }
 
 
-/* -----------------------------------------------------
-   VIDEO CONTAINER
-   ----------------------------------------------------- */
+/* =====================================================
+   MP4
+   REPLACES LAPTOP
+   ===================================================== */
 
 .live-main-video {
-  position: relative !important;
+  position: relative;
 
-  z-index: 100 !important;
+  z-index: 30;
 
-  isolation: isolate !important;
+  display: flex;
 
-  display: flex !important;
+  align-items: center;
+  justify-content: center;
 
-  align-items: center !important;
-  justify-content: center !important;
-
-  opacity: 1 !important;
-
-  transform: translateZ(0);
-
-  pointer-events: auto !important;
+  min-width: 0;
 }
-
-
-/* REMOVE GLOW FROM VIDEO CONTAINER FOR NOW */
-
-.live-main-video::before,
-.live-main-video::after {
-  display: none !important;
-  content: none !important;
-}
-
-
-/* -----------------------------------------------------
-   ACTUAL MP4
-   ----------------------------------------------------- */
 
 .live-main-video video {
-  position: relative !important;
+  position: relative;
 
-  z-index: 101 !important;
+  z-index: 31;
 
-  display: block !important;
+  display: block;
 
-  width: 100% !important;
-  max-width: 400px !important;
+  width: 100%;
+  max-width: 420px;
 
-  height: auto !important;
-  max-height: 520px !important;
+  height: auto;
+  max-height: 530px;
 
-  object-fit: contain !important;
+  object-fit: contain;
 
-  opacity: 1 !important;
-
-  background: #020a16 !important;
+  background: #07101e;
 
   border:
     1px solid
-    rgba(203, 166, 90, 0.55) !important;
+    rgba(203, 166, 90, 0.42);
 
-  border-radius: 18px !important;
+  border-radius: 18px;
 
   box-shadow:
-    0 30px 75px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(255, 255, 255, 0.03) !important;
-
-  transform: translateZ(1px);
-
-  pointer-events: auto !important;
+    0 25px 70px
+    rgba(0, 0, 0, 0.35);
 }
 
 
@@ -2938,12 +2921,19 @@ footer a:hover {
 
 @media (max-width: 960px) {
 
-  .hero-globe-background .globe-wrap {
-    width: 650px !important;
-    height: 650px !important;
+  .live-main-hero-inner {
+    grid-template-columns: 1fr;
 
-    top: 65% !important;
-    right: -230px !important;
+    gap: 50px;
+  }
+
+  .live-main-video {
+    justify-content: center;
+  }
+
+  .live-main-video video {
+    width: min(100%, 420px);
+    max-width: 420px;
   }
 
 }
@@ -2955,24 +2945,16 @@ footer a:hover {
 
 @media (max-width: 640px) {
 
-  .hero-globe-background .globe-wrap {
-    width: 520px !important;
-    height: 520px !important;
+  .live-main-hero-inner {
+    grid-template-columns: 1fr;
 
-    top: 72% !important;
-    right: -270px !important;
+    gap: 35px;
   }
-
-
-  .hero-globe-background #lexiqra-globe {
-    opacity: 0.55 !important;
-  }
-
 
   .live-main-video video {
-    max-width: 390px !important;
+    width: 100%;
+    max-width: 390px;
+    max-height: 500px;
   }
 
 }
-
-
