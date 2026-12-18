@@ -676,15 +676,15 @@ p {
 
   display: block;
 
-  /* trochę większy */
-  width: clamp(660px, 55vw, 840px);
+  /* jeszcze trochę większy */
+  width: clamp(700px, 58vw, 890px);
   max-width: none;
   height: auto;
 
-  /* wyżej */
-  top: 205px;
+  /* jeszcze wyżej */
+  top: 160px;
 
-  /* trochę bardziej w lewo */
+  /* utrzymujemy przesunięcie w lewo */
   right: 155px;
 
   object-fit: contain;
@@ -698,7 +698,6 @@ p {
     drop-shadow(0 28px 34px rgba(0, 0, 0, .46))
     drop-shadow(0 5px 16px rgba(230, 180, 69, .10));
 }
-
 /* =====================================================
    REAL LAPTOP PNG
 
