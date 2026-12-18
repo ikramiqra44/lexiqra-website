@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     transparent: true,
     opacity: 0.99
   });
-
+ 
   const earth = new THREE.Mesh(
     earthGeometry,
     earthMaterial
@@ -159,6 +159,49 @@ document.addEventListener("DOMContentLoaded", () => {
   globe.add(earth);
 
 
+  /* =====================================================
+     WORLD CONTINENTS
+     ===================================================== */
+
+  const worldTextureLoader =
+    new THREE.TextureLoader();
+
+  const worldTexture =
+    worldTextureLoader.load(
+      "assets/world-map.png"
+    );
+
+  worldTexture.colorSpace =
+    THREE.SRGBColorSpace;
+
+
+  const worldGeometry =
+    new THREE.SphereGeometry(
+      1.435,
+      96,
+      96
+    );
+
+
+  const worldMaterial =
+    new THREE.MeshBasicMaterial({
+      map: worldTexture,
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+
+  const worldContinents =
+    new THREE.Mesh(
+      worldGeometry,
+      worldMaterial
+    );
+
+
+  globe.add(worldContinents);
+   
   /* =====================================================
      INNER OCEAN DEPTH
      ===================================================== */
