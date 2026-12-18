@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* =====================================================
+  /* =====================================================R
      MOBILE NAVIGATION
      ===================================================== */
 
@@ -182,16 +182,13 @@ document.addEventListener("DOMContentLoaded", () => {
       96
     );
 
-
-  const worldMaterial =
-    new THREE.MeshBasicMaterial({
-      map: worldTexture,
-      transparent: true,
-      opacity: 0.42,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-
+const worldMaterial = new THREE.MeshBasicMaterial({
+  map: worldTexture,
+  transparent: true,
+  opacity: isMobile ? 0.82 : 0.42,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
 
   const worldContinents =
     new THREE.Mesh(
@@ -667,7 +664,7 @@ const globalLightMaterial =
     color: 0xeaf7ff,
     size: isMobile ? 0.013 : 0.010,
     transparent: true,
-    opacity: 0.82,
+    opacity: 1.0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     depthTest: false,
