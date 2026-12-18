@@ -2929,17 +2929,17 @@ right: -100px;
   }
 
 
-  .hero-globe-background .globe-wrap {
-    width: 650px;
-    height: 650px;
+.hero-globe-background .globe-wrap {
+  width: 650px;
+  height: 650px;
 
-    top: 330px;
-    right: -320px;
-  }
+  top: 270px;
+  right: -210px;
+}
 
 
   .hero-globe-background #lexiqra-globe {
-    opacity: 0.72;
+    opacity: 0.9;
   }
 
 
@@ -2969,13 +2969,13 @@ right: -100px;
   }
 
 
-  .hero-globe-background .globe-wrap {
-    width: 590px;
-    height: 590px;
+.hero-globe-background .globe-wrap {
+  width: 720px;
+  height: 720px;
 
-    top: 350px;
-    right: -310px;
-  }
+  top: 250px;
+  right: -220px;
+}
 
 
   .live-main-video video {
