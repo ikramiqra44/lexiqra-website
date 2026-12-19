@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* =====================================================R
+  /* =====================================================
      MOBILE NAVIGATION
      ===================================================== */
 
@@ -65,19 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "(max-width: 640px)"
   ).matches;
 
-
-  /*
-     Desktop stays exactly as before.
-
-     Mobile gets denser visual effects because a smaller
-     portion of the globe is visible on narrow screens.
-  */
-
   const cityDensityMultiplier =
     isMobile ? 3.0 : 1.8;
-
-  const goldPointCount =
-    isMobile ? 800 : 480;
 
 
   /* =====================================================
@@ -150,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     transparent: true,
     opacity: 0.99
   });
- 
+
   const earth = new THREE.Mesh(
     earthGeometry,
     earthMaterial
@@ -174,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
   worldTexture.colorSpace =
     THREE.SRGBColorSpace;
 
-
   const worldGeometry =
     new THREE.SphereGeometry(
       1.435,
@@ -182,13 +170,14 @@ document.addEventListener("DOMContentLoaded", () => {
       96
     );
 
-const worldMaterial = new THREE.MeshBasicMaterial({
-  map: worldTexture,
-  transparent: true,
-  opacity: isMobile ? 0.82 : 0.42,
-  blending: THREE.AdditiveBlending,
-  depthWrite: false
-});
+  const worldMaterial =
+    new THREE.MeshBasicMaterial({
+      map: worldTexture,
+      transparent: true,
+      opacity: isMobile ? 0.82 : 0.42,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
   const worldContinents =
     new THREE.Mesh(
@@ -196,31 +185,34 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       worldMaterial
     );
 
-
   globe.add(worldContinents);
-   
+
+
   /* =====================================================
      INNER OCEAN DEPTH
      ===================================================== */
 
-  const oceanDepthGeometry = new THREE.SphereGeometry(
-    1.425,
-    72,
-    72
-  );
+  const oceanDepthGeometry =
+    new THREE.SphereGeometry(
+      1.425,
+      72,
+      72
+    );
 
-  const oceanDepthMaterial = new THREE.MeshBasicMaterial({
-    color: 0x064f8f,
-    transparent: true,
-    opacity: 0.055,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
+  const oceanDepthMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x064f8f,
+      transparent: true,
+      opacity: 0.055,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
-  const oceanDepth = new THREE.Mesh(
-    oceanDepthGeometry,
-    oceanDepthMaterial
-  );
+  const oceanDepth =
+    new THREE.Mesh(
+      oceanDepthGeometry,
+      oceanDepthMaterial
+    );
 
   globe.add(oceanDepth);
 
@@ -229,25 +221,28 @@ const worldMaterial = new THREE.MeshBasicMaterial({
      SUBTLE TECHNICAL GRID
      ===================================================== */
 
-  const gridGeometry = new THREE.SphereGeometry(
-    1.445,
-    48,
-    32
-  );
+  const gridGeometry =
+    new THREE.SphereGeometry(
+      1.445,
+      48,
+      32
+    );
 
-  const gridMaterial = new THREE.MeshBasicMaterial({
-    color: 0x4ba4df,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.026,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
+  const gridMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x4ba4df,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.026,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
-  const grid = new THREE.Mesh(
-    gridGeometry,
-    gridMaterial
-  );
+  const grid =
+    new THREE.Mesh(
+      gridGeometry,
+      gridMaterial
+    );
 
   globe.add(grid);
 
@@ -256,25 +251,28 @@ const worldMaterial = new THREE.MeshBasicMaterial({
      ATMOSPHERIC SHELL
      ===================================================== */
 
-  const atmosphereGeometry = new THREE.SphereGeometry(
-    1.53,
-    96,
-    96
-  );
+  const atmosphereGeometry =
+    new THREE.SphereGeometry(
+      1.53,
+      96,
+      96
+    );
 
-  const atmosphereMaterial = new THREE.MeshBasicMaterial({
-    color: 0x178dff,
-    transparent: true,
-    opacity: 0.07,
-    side: THREE.BackSide,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
+  const atmosphereMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x178dff,
+      transparent: true,
+      opacity: 0.07,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
-  const atmosphere = new THREE.Mesh(
-    atmosphereGeometry,
-    atmosphereMaterial
-  );
+  const atmosphere =
+    new THREE.Mesh(
+      atmosphereGeometry,
+      atmosphereMaterial
+    );
 
   globe.add(atmosphere);
 
@@ -283,25 +281,28 @@ const worldMaterial = new THREE.MeshBasicMaterial({
      SECOND ATMOSPHERE RIM
      ===================================================== */
 
-  const atmosphereOuterGeometry = new THREE.SphereGeometry(
-    1.58,
-    72,
-    72
-  );
+  const atmosphereOuterGeometry =
+    new THREE.SphereGeometry(
+      1.58,
+      72,
+      72
+    );
 
-  const atmosphereOuterMaterial = new THREE.MeshBasicMaterial({
-    color: 0x0879d7,
-    transparent: true,
-    opacity: 0.025,
-    side: THREE.BackSide,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
+  const atmosphereOuterMaterial =
+    new THREE.MeshBasicMaterial({
+      color: 0x0879d7,
+      transparent: true,
+      opacity: 0.025,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
-  const atmosphereOuter = new THREE.Mesh(
-    atmosphereOuterGeometry,
-    atmosphereOuterMaterial
-  );
+  const atmosphereOuter =
+    new THREE.Mesh(
+      atmosphereOuterGeometry,
+      atmosphereOuterMaterial
+    );
 
   globe.add(atmosphereOuter);
 
@@ -310,19 +311,20 @@ const worldMaterial = new THREE.MeshBasicMaterial({
      LIGHTING
      ===================================================== */
 
-  const ambientLight = new THREE.AmbientLight(
-    0x315f89,
-    1.45
-  );
+  const ambientLight =
+    new THREE.AmbientLight(
+      0x315f89,
+      1.45
+    );
 
   scene.add(ambientLight);
 
-
-  const blueLight = new THREE.PointLight(
-    0x178fff,
-    4.3,
-    14
-  );
+  const blueLight =
+    new THREE.PointLight(
+      0x178fff,
+      4.3,
+      14
+    );
 
   blueLight.position.set(
     -3.5,
@@ -332,12 +334,12 @@ const worldMaterial = new THREE.MeshBasicMaterial({
 
   scene.add(blueLight);
 
-
-  const rimLight = new THREE.PointLight(
-    0x0c68bd,
-    2.2,
-    12
-  );
+  const rimLight =
+    new THREE.PointLight(
+      0x0c68bd,
+      2.2,
+      12
+    );
 
   rimLight.position.set(
     3.2,
@@ -347,12 +349,12 @@ const worldMaterial = new THREE.MeshBasicMaterial({
 
   scene.add(rimLight);
 
-
-  const goldLight = new THREE.PointLight(
-    0xe7ad38,
-    2.2,
-    12
-  );
+  const goldLight =
+    new THREE.PointLight(
+      0xe7ad38,
+      2.2,
+      12
+    );
 
   goldLight.position.set(
     3.2,
@@ -426,8 +428,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
 
   const regions = [
 
-    /* EUROPE */
-
     {
       latMin: 36,
       latMax: 61,
@@ -435,8 +435,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       lonMax: 35,
       amount: 290
     },
-
-    /* UNITED KINGDOM / NORTH WEST EUROPE */
 
     {
       latMin: 49,
@@ -446,8 +444,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       amount: 130
     },
 
-    /* NORTH AFRICA */
-
     {
       latMin: 16,
       latMax: 36,
@@ -455,8 +451,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       lonMax: 42,
       amount: 120
     },
-
-    /* AFRICA */
 
     {
       latMin: -34,
@@ -466,8 +460,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       amount: 150
     },
 
-    /* MIDDLE EAST */
-
     {
       latMin: 18,
       latMax: 40,
@@ -475,8 +467,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       lonMax: 62,
       amount: 125
     },
-
-    /* SOUTH ASIA */
 
     {
       latMin: 7,
@@ -486,8 +476,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       amount: 175
     },
 
-    /* EAST ASIA */
-
     {
       latMin: 20,
       latMax: 50,
@@ -496,8 +484,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       amount: 185
     },
 
-    /* NORTH AMERICA */
-
     {
       latMin: 25,
       latMax: 57,
@@ -505,8 +491,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       lonMax: -67,
       amount: 180
     },
-
-    /* SOUTH AMERICA */
 
     {
       latMin: -45,
@@ -521,6 +505,7 @@ const worldMaterial = new THREE.MeshBasicMaterial({
 
   /* =====================================================
      MICRO CITY LIGHTS
+     Small white points stay
      ===================================================== */
 
   const cityPositions = [];
@@ -559,7 +544,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
     }
   });
 
-
   const cityGeometry =
     new THREE.BufferGeometry();
 
@@ -570,7 +554,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       3
     )
   );
-
 
   const cityMaterial =
     new THREE.PointsMaterial({
@@ -583,7 +566,6 @@ const worldMaterial = new THREE.MeshBasicMaterial({
       sizeAttenuation: true
     });
 
-
   const cityLights =
     new THREE.Points(
       cityGeometry,
@@ -592,351 +574,252 @@ const worldMaterial = new THREE.MeshBasicMaterial({
 
   globe.add(cityLights);
 
-   /* =====================================================
-   PERMANENT GLOBAL WHITE LIGHTS
-   ===================================================== */
-/* =====================================================
-   GOLD GLOBAL NETWORK
-   Thin gold connections across the globe
-   ===================================================== */
-
-const goldNetworkGroup = new THREE.Group();
-globe.add(goldNetworkGroup);
-
-
-/* -------------------------------------
-   NETWORK POINTS
-   ------------------------------------- */
-
-const goldNetworkLocations = [
-  [51.5074, -0.1278],    // London
-  [48.8566, 2.3522],     // Paris
-  [52.5200, 13.4050],    // Berlin
-  [52.2297, 21.0122],    // Warsaw
-  [40.4168, -3.7038],    // Madrid
-  [41.9028, 12.4964],    // Rome
-
-  [40.7128, -74.0060],   // New York
-  [43.6532, -79.3832],   // Toronto
-  [34.0522, -118.2437],  // Los Angeles
-  [19.4326, -99.1332],   // Mexico City
-  [-23.5505, -46.6333],  // Sao Paulo
-
-  [25.2048, 55.2708],    // Dubai
-  [24.8607, 67.0011],    // Karachi
-  [28.6139, 77.2090],    // Delhi
-  [1.3521, 103.8198],    // Singapore
-  [35.6762, 139.6503],   // Tokyo
-  [37.5665, 126.9780],   // Seoul
-
-  [-1.2921, 36.8219],    // Nairobi
-  [-33.9249, 18.4241],   // Cape Town
-
-  [-33.8688, 151.2093],  // Sydney
-  [-37.8136, 144.9631]   // Melbourne
-];
-
-
-/* -------------------------------------
-   CREATE NETWORK NODES
-   ------------------------------------- */
-
-const goldNetworkNodes =
-  goldNetworkLocations.map(
-    ([lat, lon]) =>
-      latLonToVector3(
-        lat,
-        lon,
-        1.485
-      )
-  );
-
-
-const goldNodePositions = [];
-
-goldNetworkNodes.forEach(point => {
-
-  goldNodePositions.push(
-    point.x,
-    point.y,
-    point.z
-  );
-
-});
-
-
-const goldNodeGeometry =
-  new THREE.BufferGeometry();
-
-goldNodeGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(
-    goldNodePositions,
-    3
-  )
-);
-
-
-const goldNodeMaterial =
-  new THREE.PointsMaterial({
-    color: 0xf2bd45,
-    size: isMobile ? 0.025 : 0.018,
-    transparent: true,
-    opacity: 0.88,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true
-  });
-
-
-const goldNetworkPoints =
-  new THREE.Points(
-    goldNodeGeometry,
-    goldNodeMaterial
-  );
-
-
-goldNetworkGroup.add(
-  goldNetworkPoints
-);
-
-
-/* -------------------------------------
-   CONNECTION LIST
-   ------------------------------------- */
-
-const goldConnections = [
-
-  /* EUROPE */
-
-  [0, 1],
-  [0, 2],
-  [0, 3],
-  [1, 2],
-  [1, 4],
-  [1, 5],
-  [2, 3],
-  [3, 5],
-  [4, 5],
-
-  /* EUROPE -> AMERICAS */
-
-  [0, 6],
-  [0, 7],
-  [1, 6],
-  [4, 9],
-  [4, 10],
-
-  /* NORTH AMERICA */
-
-  [6, 7],
-  [6, 8],
-  [7, 8],
-  [8, 9],
-  [9, 10],
-
-  /* EUROPE -> MIDDLE EAST */
-
-  [0, 11],
-  [2, 11],
-  [3, 11],
-  [5, 11],
-
-  /* MIDDLE EAST -> ASIA */
-
-  [11, 12],
-  [11, 13],
-  [12, 13],
-  [13, 14],
-  [14, 15],
-  [15, 16],
-  [16, 17],
-
-  /* AFRICA */
-
-  [5, 17],
-  [11, 17],
-  [17, 18],
-  [10, 18],
-
-  /* ASIA -> AUSTRALIA */
-
-  [14, 19],
-  [16, 19],
-  [16, 20],
-  [19, 20],
-
-  /* TRANS-PACIFIC */
-
-  [8, 15],
-  [8, 16]
-
-];
-
-
-/* -------------------------------------
-   CREATE CURVED GOLD CONNECTION
-   ------------------------------------- */
-
-function createGoldNetworkLine(
-  start,
-  end
-) {
-
-  const midpoint =
-    start.clone()
-      .add(end)
-      .multiplyScalar(0.5)
-      .normalize();
-
-
-  const distance =
-    start.distanceTo(end);
-
-
-  const height =
-    1.51 +
-    Math.min(
-      distance * 0.16,
-      0.22
-    );
-
-
-  midpoint.multiplyScalar(
-    height
-  );
-
-
-  const curve =
-    new THREE.QuadraticBezierCurve3(
-      start,
-      midpoint,
-      end
-    );
-
-
-  const points =
-    curve.getPoints(42);
-
-
-  const geometry =
-    new THREE.BufferGeometry()
-      .setFromPoints(points);
-
-
-  const material =
-    new THREE.LineBasicMaterial({
-      color: 0xd9a93b,
-      transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-
-
-  const line =
-    new THREE.Line(
-      geometry,
-      material
-    );
-
-
-  goldNetworkGroup.add(line);
-
-}
-
-
-/* -------------------------------------
-   BUILD GLOBAL NETWORK
-   ------------------------------------- */
-
-goldConnections.forEach(
-  ([startIndex, endIndex]) => {
-
-    createGoldNetworkLine(
-      goldNetworkNodes[startIndex],
-      goldNetworkNodes[endIndex]
-    );
-
-  }
-);
 
   /* =====================================================
-     SMALL GOLD SURFACE LIGHTS
+     GOLD GLOBAL NETWORK
+     Thin gold connections across globe
      ===================================================== */
 
-  
+  const goldNetworkGroup =
+    new THREE.Group();
+
+  globe.add(goldNetworkGroup);
+
+  const goldNetworkLocations = [
+
+    [51.5074, -0.1278],
+    [48.8566, 2.3522],
+    [52.5200, 13.4050],
+    [52.2297, 21.0122],
+    [40.4168, -3.7038],
+    [41.9028, 12.4964],
+
+    [40.7128, -74.0060],
+    [43.6532, -79.3832],
+    [34.0522, -118.2437],
+    [19.4326, -99.1332],
+    [-23.5505, -46.6333],
+
+    [25.2048, 55.2708],
+    [24.8607, 67.0011],
+    [28.6139, 77.2090],
+    [1.3521, 103.8198],
+    [35.6762, 139.6503],
+    [37.5665, 126.9780],
+
+    [-1.2921, 36.8219],
+    [-33.9249, 18.4241],
+
+    [-33.8688, 151.2093],
+    [-37.8136, 144.9631]
+  ];
+
+  const goldNetworkNodes =
+    goldNetworkLocations.map(
+      ([lat, lon]) =>
+        latLonToVector3(
+          lat,
+          lon,
+          1.485
+        )
+    );
+
+  const goldNodePositions = [];
+
+  goldNetworkNodes.forEach(point => {
+
+    goldNodePositions.push(
+      point.x,
+      point.y,
+      point.z
+    );
+  });
+
+  const goldNodeGeometry =
+    new THREE.BufferGeometry();
+
+  goldNodeGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      goldNodePositions,
+      3
+    )
+  );
+
+  const goldNodeMaterial =
+    new THREE.PointsMaterial({
+      color: 0xf2bd45,
+      size: isMobile ? 0.025 : 0.018,
+      transparent: true,
+      opacity: 0.88,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true
+    });
+
+  const goldNetworkPoints =
+    new THREE.Points(
+      goldNodeGeometry,
+      goldNodeMaterial
+    );
+
+  goldNetworkGroup.add(
+    goldNetworkPoints
+  );
+
+
+  /* =====================================================
+     GOLD NETWORK CONNECTIONS
+     ===================================================== */
+
+  const goldConnections = [
+
+    [0, 1],
+    [0, 2],
+    [0, 3],
+    [1, 2],
+    [1, 4],
+    [1, 5],
+    [2, 3],
+    [3, 5],
+    [4, 5],
+
+    [0, 6],
+    [0, 7],
+    [1, 6],
+    [4, 9],
+    [4, 10],
+
+    [6, 7],
+    [6, 8],
+    [7, 8],
+    [8, 9],
+    [9, 10],
+
+    [0, 11],
+    [2, 11],
+    [3, 11],
+    [5, 11],
+
+    [11, 12],
+    [11, 13],
+    [12, 13],
+    [13, 14],
+    [14, 15],
+    [15, 16],
+    [16, 17],
+
+    [5, 17],
+    [11, 17],
+    [17, 18],
+    [10, 18],
+
+    [14, 19],
+    [16, 19],
+    [16, 20],
+    [19, 20],
+
+    [8, 15],
+    [8, 16]
+  ];
+
+
+  function createGoldNetworkLine(
+    start,
+    end
+  ) {
+
+    const midpoint =
+      start.clone()
+        .add(end)
+        .multiplyScalar(0.5)
+        .normalize();
+
+    const distance =
+      start.distanceTo(end);
+
+    const height =
+      1.51 +
+      Math.min(
+        distance * 0.16,
+        0.22
+      );
+
+    midpoint.multiplyScalar(height);
+
+    const curve =
+      new THREE.QuadraticBezierCurve3(
+        start,
+        midpoint,
+        end
+      );
+
+    const points =
+      curve.getPoints(42);
+
+    const geometry =
+      new THREE.BufferGeometry()
+        .setFromPoints(points);
+
+    const material =
+      new THREE.LineBasicMaterial({
+        color: 0xd9a93b,
+        transparent: true,
+        opacity: 0.32,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+    const line =
+      new THREE.Line(
+        geometry,
+        material
+      );
+
+    goldNetworkGroup.add(line);
+  }
+
+
+  goldConnections.forEach(
+    ([startIndex, endIndex]) => {
+
+      createGoldNetworkLine(
+        goldNetworkNodes[startIndex],
+        goldNetworkNodes[endIndex]
+      );
+    }
+  );
+
+
   /* =====================================================
      IMPORTANT NETWORK LOCATIONS
      ===================================================== */
 
   const networkLocations = [
 
-    /* London */
     [51.5074, -0.1278],
-
-    /* Manchester */
     [53.4808, -2.2426],
-
-    /* Paris */
     [48.8566, 2.3522],
-
-    /* Amsterdam */
     [52.3676, 4.9041],
-
-    /* Berlin */
     [52.5200, 13.4050],
-
-    /* Warsaw */
     [52.2297, 21.0122],
-
-    /* Madrid */
     [40.4168, -3.7038],
-
-    /* Rome */
     [41.9028, 12.4964],
-
-    /* Dubai */
     [25.2048, 55.2708],
-
-    /* Islamabad */
     [33.6844, 73.0479],
-
-    /* Karachi */
     [24.8607, 67.0011],
-
-    /* Delhi */
     [28.6139, 77.2090],
-
-    /* Singapore */
     [1.3521, 103.8198],
-
-    /* Tokyo */
     [35.6762, 139.6503],
-
-    /* New York */
     [40.7128, -74.0060],
-
-    /* Toronto */
     [43.6532, -79.3832],
-
-    /* Los Angeles */
     [34.0522, -118.2437],
-
-    /* São Paulo */
     [-23.5505, -46.6333],
-
-    /* Cape Town */
     [-33.9249, 18.4241],
-
-    /* Nairobi */
     [-1.2921, 36.8219]
-
   ];
 
-
   const hubs = [];
-
 
   const hubGeometry =
     new THREE.SphereGeometry(
@@ -945,14 +828,12 @@ goldConnections.forEach(
       10
     );
 
-
   const hubMaterial =
     new THREE.MeshBasicMaterial({
       color: 0xffc65a,
       transparent: true,
       opacity: 0.92
     });
-
 
   networkLocations.forEach(
     (location, index) => {
@@ -998,7 +879,6 @@ goldConnections.forEach(
 
   const arcs = [];
 
-
   function createArc(
     startIndex,
     endIndex
@@ -1018,10 +898,8 @@ goldConnections.forEach(
         1.495
       );
 
-
     const distance =
       start.distanceTo(end);
-
 
     const height =
       1.60 +
@@ -1029,7 +907,6 @@ goldConnections.forEach(
         distance * 0.16,
         0.40
       );
-
 
     const middle =
       start
@@ -1039,7 +916,6 @@ goldConnections.forEach(
         .normalize()
         .multiplyScalar(height);
 
-
     const curve =
       new THREE.QuadraticBezierCurve3(
         start,
@@ -1047,15 +923,12 @@ goldConnections.forEach(
         end
       );
 
-
     const points =
       curve.getPoints(80);
-
 
     const geometry =
       new THREE.BufferGeometry()
         .setFromPoints(points);
-
 
     const material =
       new THREE.LineBasicMaterial({
@@ -1066,20 +939,16 @@ goldConnections.forEach(
         depthWrite: false
       });
 
-
     const line =
       new THREE.Line(
         geometry,
         material
       );
 
-
     globe.add(line);
 
 
-    /* -------------------------------------
-       SMALL MOVING SPARK
-       ------------------------------------- */
+    /* MOVING SPARK */
 
     const sparkGeometry =
       new THREE.SphereGeometry(
@@ -1087,7 +956,6 @@ goldConnections.forEach(
         8,
         8
       );
-
 
     const sparkMaterial =
       new THREE.MeshBasicMaterial({
@@ -1098,20 +966,16 @@ goldConnections.forEach(
         depthWrite: false
       });
 
-
     const spark =
       new THREE.Mesh(
         sparkGeometry,
         sparkMaterial
       );
 
-
     globe.add(spark);
 
 
-    /* -------------------------------------
-       SMALL SPARK HALO
-       ------------------------------------- */
+    /* SPARK HALO */
 
     const haloGeometry =
       new THREE.SphereGeometry(
@@ -1119,7 +983,6 @@ goldConnections.forEach(
         8,
         8
       );
-
 
     const haloMaterial =
       new THREE.MeshBasicMaterial({
@@ -1130,16 +993,13 @@ goldConnections.forEach(
         depthWrite: false
       });
 
-
     const halo =
       new THREE.Mesh(
         haloGeometry,
         haloMaterial
       );
 
-
     globe.add(halo);
-
 
     arcs.push({
       curve,
@@ -1189,14 +1049,7 @@ goldConnections.forEach(
     [14, 17],
 
     [18, 19]
-
   ];
-
-
-  /*
-     Extra connections are created ONLY on mobile.
-     Desktop therefore keeps exactly the existing network.
-  */
 
   const mobileExtraConnections = [
 
@@ -1251,15 +1104,14 @@ goldConnections.forEach(
 
     [17, 18],
     [18, 14]
-
   ];
-
 
   const connections =
     isMobile
-      ? desktopConnections.concat(mobileExtraConnections)
+      ? desktopConnections.concat(
+          mobileExtraConnections
+        )
       : desktopConnections;
-
 
   connections.forEach(connection => {
     createArc(
@@ -1277,7 +1129,6 @@ goldConnections.forEach(
     new THREE.Group();
 
   globe.add(orbitGroup);
-
 
   function createOrbit(
     radius,
@@ -1300,7 +1151,6 @@ goldConnections.forEach(
         0
       );
 
-
     const points =
       curve
         .getPoints(160)
@@ -1312,11 +1162,9 @@ goldConnections.forEach(
           )
         );
 
-
     const geometry =
       new THREE.BufferGeometry()
         .setFromPoints(points);
-
 
     const material =
       new THREE.LineBasicMaterial({
@@ -1327,13 +1175,11 @@ goldConnections.forEach(
         depthWrite: false
       });
 
-
     const orbit =
       new THREE.LineLoop(
         geometry,
         material
       );
-
 
     orbit.rotation.x =
       rotationX;
@@ -1344,10 +1190,8 @@ goldConnections.forEach(
     orbit.rotation.z =
       rotationZ;
 
-
     orbitGroup.add(orbit);
   }
-
 
   createOrbit(
     1.83,
@@ -1357,7 +1201,6 @@ goldConnections.forEach(
     0.15,
     isMobile ? 0.20 : 0.14
   );
-
 
   createOrbit(
     1.91,
@@ -1381,7 +1224,6 @@ goldConnections.forEach(
       particleCount * 3
     );
 
-
   for (
     let i = 0;
     i < particleCount;
@@ -1393,10 +1235,8 @@ goldConnections.forEach(
       Math.random() *
       1.9;
 
-
     const point =
       randomPointOnSphere(radius);
-
 
     particlePositions[
       i * 3
@@ -1411,10 +1251,8 @@ goldConnections.forEach(
     ] = point.z;
   }
 
-
   const particleGeometry =
     new THREE.BufferGeometry();
-
 
   particleGeometry.setAttribute(
     "position",
@@ -1423,7 +1261,6 @@ goldConnections.forEach(
       3
     )
   );
-
 
   const particleMaterial =
     new THREE.PointsMaterial({
@@ -1435,13 +1272,11 @@ goldConnections.forEach(
       depthWrite: false
     });
 
-
   const particles =
     new THREE.Points(
       particleGeometry,
       particleMaterial
     );
-
 
   scene.add(particles);
 
@@ -1459,13 +1294,11 @@ goldConnections.forEach(
       return;
     }
 
-
     const width =
       parent.clientWidth;
 
     const height =
       parent.clientHeight;
-
 
     if (
       width <= 0 ||
@@ -1474,24 +1307,19 @@ goldConnections.forEach(
       return;
     }
 
-
     renderer.setSize(
       width,
       height,
       false
     );
 
-
     camera.aspect =
       width / height;
-
 
     camera.updateProjectionMatrix();
   }
 
-
   resizeGlobe();
-
 
   window.addEventListener(
     "resize",
@@ -1505,7 +1333,6 @@ goldConnections.forEach(
      ===================================================== */
 
   let globeVisible = true;
-
 
   if (
     "IntersectionObserver" in window
@@ -1526,7 +1353,6 @@ goldConnections.forEach(
         }
       );
 
-
     observer.observe(canvas);
   }
 
@@ -1538,11 +1364,9 @@ goldConnections.forEach(
   let lastTime =
     performance.now();
 
-
   function animate(time) {
 
     requestAnimationFrame(animate);
-
 
     if (!globeVisible) {
 
@@ -1551,27 +1375,21 @@ goldConnections.forEach(
       return;
     }
 
-
     const delta =
       Math.min(
         time - lastTime,
         40
       );
 
-
     lastTime = time;
-
 
     if (!reduceMotion) {
 
-      /* -------------------------------------
-         SLOW EARTH ROTATION
-         ------------------------------------- */
+      /* SLOW EARTH ROTATION */
 
       globe.rotation.y +=
         0.000032 *
         delta;
-
 
       globe.rotation.x =
         0.08 +
@@ -1581,35 +1399,19 @@ goldConnections.forEach(
         0.018;
 
 
-      /* -------------------------------------
-         VERY SUBTLE GRID MOVEMENT
-         ------------------------------------- */
+      /* SUBTLE GRID MOVEMENT */
 
       grid.rotation.y +=
         0.000003 *
         delta;
 
 
-      /* -------------------------------------
-         CITY LIGHT PULSE
+      /* WHITE CITY LIGHTS */
 
-         Minimum opacity remains high so
-         points never disappear.
-         ------------------------------------- */
+      cityMaterial.opacity = 0.90;
 
 
-cityMaterial.opacity = 0.90;
-
-goldPointMaterial.opacity =
-  0.82 +
-  Math.sin(
-    time * 0.0015
-  ) *
-  0.04;
-
-      /* -------------------------------------
-         HUB PULSE
-         ------------------------------------- */
+      /* HUB PULSE */
 
       hubs.forEach(hub => {
 
@@ -1622,7 +1424,6 @@ goldPointMaterial.opacity =
           ) *
           0.30;
 
-
         hub.scale.setScalar(
           Math.max(
             0.72,
@@ -1632,9 +1433,7 @@ goldPointMaterial.opacity =
       });
 
 
-      /* -------------------------------------
-         MOVING NETWORK SPARKS
-         ------------------------------------- */
+      /* MOVING NETWORK SPARKS */
 
       arcs.forEach(arc => {
 
@@ -1642,29 +1441,24 @@ goldPointMaterial.opacity =
           arc.speed *
           (delta / 16.67);
 
-
         if (
           arc.progress > 1
         ) {
           arc.progress = 0;
         }
 
-
         const position =
           arc.curve.getPoint(
             arc.progress
           );
 
-
         arc.spark.position.copy(
           position
         );
 
-
         arc.halo.position.copy(
           position
         );
-
 
         const pulse =
           0.85 +
@@ -1674,11 +1468,9 @@ goldPointMaterial.opacity =
           ) *
           0.14;
 
-
         arc.spark.scale.setScalar(
           pulse
         );
-
 
         arc.halo.scale.setScalar(
           0.9 +
@@ -1687,28 +1479,22 @@ goldPointMaterial.opacity =
       });
 
 
-      /* -------------------------------------
-         ORBITS
-         ------------------------------------- */
+      /* ORBITS */
 
       orbitGroup.rotation.y +=
         0.000009 *
         delta;
-
 
       orbitGroup.rotation.z +=
         0.000004 *
         delta;
 
 
-      /* -------------------------------------
-         BACKGROUND PARTICLES
-         ------------------------------------- */
+      /* BACKGROUND PARTICLES */
 
       particles.rotation.y -=
         0.000006 *
         delta;
-
 
       particles.rotation.x =
         Math.sin(
@@ -1716,7 +1502,6 @@ goldPointMaterial.opacity =
         ) *
         0.025;
     }
-
 
     renderer.render(
       scene,
@@ -1733,7 +1518,6 @@ goldPointMaterial.opacity =
     scene,
     camera
   );
-
 
   requestAnimationFrame(
     animate
