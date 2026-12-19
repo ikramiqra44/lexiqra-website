@@ -595,91 +595,271 @@ const worldMaterial = new THREE.MeshBasicMaterial({
    /* =====================================================
    PERMANENT GLOBAL WHITE LIGHTS
    ===================================================== */
-
 /* =====================================================
-   PERMANENT FRONT WHITE LIGHTS
-   Always visible - do not rotate behind globe
+   GOLD GLOBAL NETWORK
+   Thin gold connections across the globe
    ===================================================== */
 
-const globalLightPositions = [];
+const goldNetworkGroup = new THREE.Group();
+globe.add(goldNetworkGroup);
 
-const globalLightCount =
-  isMobile ? 1400 : 900;
 
-for (let i = 0; i < globalLightCount; i++) {
+/* -------------------------------------
+   NETWORK POINTS
+   ------------------------------------- */
 
-  /* Random position across visible circular face */
+const goldNetworkLocations = [
+  [51.5074, -0.1278],    // London
+  [48.8566, 2.3522],     // Paris
+  [52.5200, 13.4050],    // Berlin
+  [52.2297, 21.0122],    // Warsaw
+  [40.4168, -3.7038],    // Madrid
+  [41.9028, 12.4964],    // Rome
 
-  const angle =
-    Math.random() * Math.PI * 2;
+  [40.7128, -74.0060],   // New York
+  [43.6532, -79.3832],   // Toronto
+  [34.0522, -118.2437],  // Los Angeles
+  [19.4326, -99.1332],   // Mexico City
+  [-23.5505, -46.6333],  // Sao Paulo
 
-  const radius =
-    Math.sqrt(Math.random()) * 1.38;
+  [25.2048, 55.2708],    // Dubai
+  [24.8607, 67.0011],    // Karachi
+  [28.6139, 77.2090],    // Delhi
+  [1.3521, 103.8198],    // Singapore
+  [35.6762, 139.6503],   // Tokyo
+  [37.5665, 126.9780],   // Seoul
 
-  const x =
-    Math.cos(angle) * radius;
+  [-1.2921, 36.8219],    // Nairobi
+  [-33.9249, 18.4241],   // Cape Town
 
-  const y =
-    Math.sin(angle) * radius;
+  [-33.8688, 151.2093],  // Sydney
+  [-37.8136, 144.9631]   // Melbourne
+];
 
-  /*
-     Calculate front surface of sphere.
 
-     Camera is on positive Z, therefore Z must
-     stay on the visible/front hemisphere.
-  */
+/* -------------------------------------
+   CREATE NETWORK NODES
+   ------------------------------------- */
 
-  const z =
-    Math.sqrt(
-      Math.max(
-        0,
-        (1.47 * 1.47) -
-        (x * x) -
-        (y * y)
+const goldNetworkNodes =
+  goldNetworkLocations.map(
+    ([lat, lon]) =>
+      latLonToVector3(
+        lat,
+        lon,
+        1.485
       )
-    );
-
-  globalLightPositions.push(
-    x,
-    y,
-    z + 0.025
   );
-}
 
 
-const globalLightGeometry =
+const goldNodePositions = [];
+
+goldNetworkNodes.forEach(point => {
+
+  goldNodePositions.push(
+    point.x,
+    point.y,
+    point.z
+  );
+
+});
+
+
+const goldNodeGeometry =
   new THREE.BufferGeometry();
 
-globalLightGeometry.setAttribute(
+goldNodeGeometry.setAttribute(
   "position",
   new THREE.Float32BufferAttribute(
-    globalLightPositions,
+    goldNodePositions,
     3
   )
 );
 
 
-const globalLightMaterial =
+const goldNodeMaterial =
   new THREE.PointsMaterial({
-    color: 0xeaf7ff,
-    size: isMobile ? 0.013 : 0.010,
+    color: 0xf2bd45,
+    size: isMobile ? 0.025 : 0.018,
     transparent: true,
-    opacity: 1.0,
+    opacity: 0.88,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    depthTest: false,
     sizeAttenuation: true
   });
 
 
-const globalWhiteLights =
+const goldNetworkPoints =
   new THREE.Points(
-    globalLightGeometry,
-    globalLightMaterial
+    goldNodeGeometry,
+    goldNodeMaterial
   );
 
 
-scene.add(globalWhiteLights);
+goldNetworkGroup.add(
+  goldNetworkPoints
+);
+
+
+/* -------------------------------------
+   CONNECTION LIST
+   ------------------------------------- */
+
+const goldConnections = [
+
+  /* EUROPE */
+
+  [0, 1],
+  [0, 2],
+  [0, 3],
+  [1, 2],
+  [1, 4],
+  [1, 5],
+  [2, 3],
+  [3, 5],
+  [4, 5],
+
+  /* EUROPE -> AMERICAS */
+
+  [0, 6],
+  [0, 7],
+  [1, 6],
+  [4, 9],
+  [4, 10],
+
+  /* NORTH AMERICA */
+
+  [6, 7],
+  [6, 8],
+  [7, 8],
+  [8, 9],
+  [9, 10],
+
+  /* EUROPE -> MIDDLE EAST */
+
+  [0, 11],
+  [2, 11],
+  [3, 11],
+  [5, 11],
+
+  /* MIDDLE EAST -> ASIA */
+
+  [11, 12],
+  [11, 13],
+  [12, 13],
+  [13, 14],
+  [14, 15],
+  [15, 16],
+  [16, 17],
+
+  /* AFRICA */
+
+  [5, 17],
+  [11, 17],
+  [17, 18],
+  [10, 18],
+
+  /* ASIA -> AUSTRALIA */
+
+  [14, 19],
+  [16, 19],
+  [16, 20],
+  [19, 20],
+
+  /* TRANS-PACIFIC */
+
+  [8, 15],
+  [8, 16]
+
+];
+
+
+/* -------------------------------------
+   CREATE CURVED GOLD CONNECTION
+   ------------------------------------- */
+
+function createGoldNetworkLine(
+  start,
+  end
+) {
+
+  const midpoint =
+    start.clone()
+      .add(end)
+      .multiplyScalar(0.5)
+      .normalize();
+
+
+  const distance =
+    start.distanceTo(end);
+
+
+  const height =
+    1.51 +
+    Math.min(
+      distance * 0.16,
+      0.22
+    );
+
+
+  midpoint.multiplyScalar(
+    height
+  );
+
+
+  const curve =
+    new THREE.QuadraticBezierCurve3(
+      start,
+      midpoint,
+      end
+    );
+
+
+  const points =
+    curve.getPoints(42);
+
+
+  const geometry =
+    new THREE.BufferGeometry()
+      .setFromPoints(points);
+
+
+  const material =
+    new THREE.LineBasicMaterial({
+      color: 0xd9a93b,
+      transparent: true,
+      opacity: 0.32,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+
+  const line =
+    new THREE.Line(
+      geometry,
+      material
+    );
+
+
+  goldNetworkGroup.add(line);
+
+}
+
+
+/* -------------------------------------
+   BUILD GLOBAL NETWORK
+   ------------------------------------- */
+
+goldConnections.forEach(
+  ([startIndex, endIndex]) => {
+
+    createGoldNetworkLine(
+      goldNetworkNodes[startIndex],
+      goldNetworkNodes[endIndex]
+    );
+
+  }
+);
 
   /* =====================================================
      SMALL GOLD SURFACE LIGHTS
